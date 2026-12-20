@@ -725,7 +725,7 @@ function dictStart(){dict={w:shuffle(ENGW.slice())};
  dict.w.forEach((o,i)=>{h+=`<div class="drow" id="dr${i}"><span class="num">${i+1}</span><button class="say" onclick="speak('${o.en}')">🔊</button><input id="den${i}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English"><input id="dhe${i}" dir="rtl" autocomplete="off" placeholder="עברית"><span class="mk"></span></div>`});
  h+=`<div class="actions" style="justify-content:center"><button class="btn big pink" onclick="dictSubmit()">סיימתי – לבדיקה ✅</button></div></div>`;view(h)}
 function dictAuto(){dictTimers.forEach(clearTimeout);dictTimers=[];dict.w.forEach((o,i)=>{dictTimers.push(setTimeout(()=>{document.querySelectorAll('.drow').forEach(r=>r.classList.remove('cur'));const r=document.getElementById('dr'+i);if(!r)return;r.classList.add('cur');r.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('den'+i).focus();speak(`Number ${i+1}. ${o.en}. ${o.en}.`,.75)},i*9000))})}
-function dictSubmit(){const empty=dict.w.filter((o,i)=>!document.getElementById('den'+i).value.trim()).length;if(empty&&!confirm(`יש ${empty} מילים בלי תשובה. לבדוק בכל זאת?`))return;
+function dictSubmit(force){const empty=dict.w.filter((o,i)=>!document.getElementById('den'+i).value.trim()).length;if(empty&&!force)return ask(`יש ${empty} מילים בלי תשובה. לבדוק בכל זאת?`,'כן, לבדוק',()=>dictSubmit(true),'רגע, אני משלימה');
  dictTimers.forEach(clearTimeout);let pts=0;const res=dict.w.map((o,i)=>{const en=document.getElementById('den'+i).value,he=document.getElementById('dhe'+i).value;const okE=normEn(en)===o.en,okH=o.he.some(x=>normHe(x)===normHe(he));pts+=(okE?5:0)+(okH?5:0);return{o,en,he,okE,okH}});
  const date=new Date().toLocaleDateString('he-IL');S.dicts=S.dicts||[];S.dicts.push({date,score:pts,at:Date.now()});{const bad=res.filter(r=>!r.okE||!r.okH).map(r=>r.o.en);logEv({t:'הכתבה',title:'הכתבה באנגלית',score:pts,info:bad.length?'לחזור על: '+bad.join(', '):'הכול נכון!'})}let nc=false;if(pts>=90&&(!S.certs.engDict||S.certs.engDict.score<pts)){S.certs.engDict={date,score:pts};nc=true}save();
  const msg=pts===100?'מושלם! 100 בהכתבה! 🏆':pts>=90?'מצוין! כמעט מושלם 🌟':pts>=70?'יפה מאוד! כדאי לתרגל את המילים שסומנו 💪':'התחלה טובה! בואי נתרגל עוד קצת את המילים 💜';
@@ -829,7 +829,7 @@ function renderQ(){
  const L=LV[run.id],q=run.q;
  let dots='';for(let i=0;i<N_Q;i++)dots+=`<span class="dot ${run.res[i]||(i===run.i?'cur':'')}"></span>`;
  const exId=q.from||run.id;
- view(`<button class="back" onclick="if(confirm('לצאת מהשלב? ההתקדמות בשלב הזה לא תישמר.'))home()">→ יציאה</button>
+ view(`<button class="back" onclick="ask('לצאת מהשלב? ההתקדמות בשלב הזה לא תישמר.','כן, לצאת',home)">→ יציאה</button>
  <div style="text-align:center"><b>${L.emoji} ${L.title}</b>${q.from?` · <small>${LV[q.from].title}</small>`:''} · שאלה ${run.i+1} מתוך ${N_Q}</div><div class="progress">${dots}</div>
  <div class="card" id="qc"><div class="qtext">${q.q}</div>${q.vis||''}${answerUI(q)}<div id="fb"></div></div>
  <div class="tools"><button class="btn ghost small" onclick="showExplain('${exId}')">📖 תזכורת הסבר</button>${LV[exId].simple?`<button class="btn ghost small" onclick="showSimple('${exId}')">🤔 הסבר פשוט</button>`:''}</div>`);
@@ -875,6 +875,9 @@ function answer(v){
 }
 function anim(c){const el=document.getElementById('qc');if(!el)return;el.classList.remove('shake','bounce');void el.offsetWidth;el.classList.add(c)}
 function fb(cls,html){const el=document.getElementById('fb');el.innerHTML=`<div class="fb ${cls} pop">${html}</div>`;el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+let askFn=null;function ask(msg,yes,fn,no){askFn=fn;modal(`<div style="text-align:center"><div class="owl" style="font-size:54px">🦉</div><h2 style="margin:6px 0 18px">${msg}</h2><div class="actions" style="justify-content:center"><button class="btn" onclick="const f=askFn;askFn=null;closeModal();f&&f()">${yes}</button><button class="btn ghost" onclick="askFn=null;closeModal()">${no||'לא, נשארים'}</button></div></div>`)}
+function resetAll(){S=defaults();S.resetAt=Date.now();save();home()}
+function renameDlg(){modal(`<h2>שינוי שם</h2><input id="rn" class="ans" style="width:100%;text-align:center" value="${esc(S.name)}"><div class="actions"><button class="btn" onclick="const v=document.getElementById('rn').value.trim();if(v){S.name=v;save();closeModal();parentScreen()}">שמירה</button><button class="btn ghost" onclick="closeModal()">ביטול</button></div>`)}
 function modal(html){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div class="card pop">${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m);initDemos(m)}
 function closeModal(){document.getElementById('modal')?.remove()}
 function showSimple(id,auto){const L=LV[id];modal(`<div class="banner"><div class="owl">🦉</div><div class="bubble">${auto?'נראה לי שזה קצת מבלבל – זה ממש בסדר! בואי ננסה להסביר בדרך אחרת 💛':'בטח! הנה הסבר פשוט יותר:'}</div></div><h2>${L.emoji} ${L.title}</h2><div class="explain"><div class="content">${L.simple}</div></div><div class="actions"><button class="btn big pink" onclick="closeModal()">הבנתי, ממשיכים 💪</button></div>`)}
@@ -920,9 +923,9 @@ function examStart(){exam={qs:EXAM_PLAN.map(id=>{const q=LV[id].gen();q.from=id;
   h+=`<div class="exres"></div></div>`});
  h+=`<div class="actions" style="justify-content:center"><button class="btn big pink" onclick="examSubmit()">הגשת המבחן ✅</button></div>`;
  view(h);timerId=setInterval(()=>{const s=Math.floor((Date.now()-exam.start)/1000);const el=document.getElementById('timer');if(el)el.textContent=`⏱️ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000)}
-function examSubmit(){
+function examSubmit(force){
  const ans=exam.qs.map((q,i)=>{if(q.kind==='choice'){const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:null}const v=isNum(q)?document.getElementById('ex'+i).value.trim():readFrac('x'+i+'_');return v===null?'?':(v||null)});
- const empty=ans.filter(a=>a===null).length;if(empty&&!confirm(`יש ${empty} שאלות בלי תשובה. להגיש בכל זאת?`))return;
+ const empty=ans.filter(a=>a===null).length;if(empty&&!force)return ask(`יש ${empty} שאלות בלי תשובה. להגיש בכל זאת?`,'כן, להגיש',()=>examSubmit(true),'רגע, אני משלימה');
  const mins=Math.round((Date.now()-exam.start)/60000);clearTimer();
  const by={frac:[0,0],nat:[0,0],geo:[0,0]};
  const results=exam.qs.map((q,i)=>{let ok=false,shown='—';const a=ans[i];if(a!==null){if(q.kind==='choice'){ok=a===q.ans;shown=q.choices[a]}else{const p=parseAns(a);ok=!!p&&eqR(p,q.ans);shown=a==='?'?'(שבר לא שלם)':rawHtml(a)}}const s=secOf(q.from).id;by[s][1]++;if(ok)by[s][0]++;return{ok,shown}});
@@ -954,7 +957,7 @@ function parentScreen(){
  <h2>הכתבות באנגלית</h2>${(S.dicts||[]).length?`<table><tr><th>תאריך</th><th>ציון</th></tr>${S.dicts.map(d=>`<tr><td>${d.date}</td><td><b>${d.score}</b></td></tr>`).join('')}</table>`:'<p>עדיין לא נעשו הכתבות.</p>'}
  <h2>מבחנים לדוגמה</h2>${ex?`<table><tr><th>תאריך</th><th>ציון</th><th>זמן</th><th>לפי נושא</th></tr>${ex}</table>`:'<p>עדיין לא נעשו מבחנים.</p>'}
  <h2>הגדרות</h2><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" ${S.unlockAll?'checked':''} onchange="S.unlockAll=this.checked;save()" style="width:22px;height:22px"> לפתוח את כל השלבים והמבחנים (בלי לחכות לסדר)</label>
- <div class="actions"><button class="btn small ghost" onclick="const n=prompt('שם חדש:',S.name);if(n){S.name=n.trim();save();parentScreen()}">שינוי שם</button><button class="btn small ghost" style="color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset" onclick="if(confirm('למחוק את כל ההתקדמות, הכוכבים והתעודות? אי אפשר לבטל.')){S=defaults();S.resetAt=Date.now();save();home()}">איפוס כל ההתקדמות</button></div></div>`)}
+ <div class="actions"><button class="btn small ghost" onclick="renameDlg()">שינוי שם</button><button class="btn small ghost" style="color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset" onclick="ask('למחוק את כל ההתקדמות, הכוכבים והתעודות? אי אפשר לבטל.','כן, למחוק הכול',resetAll,'ביטול')">איפוס כל ההתקדמות</button></div></div>`)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('.btn,.node,.extra,.cbox,.back,.replay');if(b)SFX.click()},true);
 if(SKEY()&&!S.name){view('<div class="card" style="text-align:center;padding:40px"><div class="owl">🦉</div><h2>טוענת את ההתקדמות שלך…</h2></div>');pull().then(home)}else{home();pull().then(()=>{if(!document.getElementById('modal')&&document.querySelector('header.top'))home()})}
