@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע המתמטיקה – הכנה למבחן כיתה ה׳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--ink:#2b2d42;--muted:#6b7089;--pink:#a855f7;--purple:#7b61ff;--teal:#16b8a6;--yellow:#ffc93c;--orange:#ff8c42;--ok:#1fb45a;--bad:#e5484d;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Varela Round','Rubik',system-ui,sans-serif;color:var(--ink);font-size:19px;min-height:100vh;
+ background:radial-gradient(circle at 10% 0%,#efe4ff 0,transparent 40%),radial-gradient(circle at 100% 30%,#e3e9ff 0,transparent 40%),radial-gradient(circle at 30% 100%,#d9fbf3 0,transparent 45%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:'Rubik','Varela Round',sans-serif;margin:.2em 0 .5em}
+#app{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
+.card{background:var(--card);border-radius:24px;box-shadow:0 6px 0 rgba(43,45,66,.08),0 12px 30px rgba(43,45,66,.08);padding:22px}
+.btn{background:var(--purple);color:#fff;border:0;border-radius:16px;padding:12px 22px;font-weight:700;box-shadow:0 4px 0 #5a43d6;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5a43d6}
+.btn.big{font-size:22px;padding:15px 28px}
+.btn.pink{background:var(--pink);box-shadow:0 4px 0 #8a3bd6}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 #0f8f81}
+.btn.ghost{background:#fff;color:var(--purple);box-shadow:0 0 0 2px var(--purple) inset}
+.btn.small{padding:8px 14px;font-size:16px}
+.back{background:none;border:0;color:var(--muted);font-size:17px;padding:6px 0;margin-bottom:8px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.hello{font-family:'Rubik';font-weight:800;font-size:28px;flex:1;min-width:200px}
+.pill{background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.pill.count{background:var(--yellow)}
+.icon{background:#fff;border:0;border-radius:50%;width:44px;height:44px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.banner{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.owl{font-size:58px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08));display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-4deg)}}
+.demo-wrap{background:#faf7ff;border:2px solid #e9e3ff;border-radius:20px;padding:12px;margin:10px 0 16px;text-align:center}
+.replay{background:none;border:0;color:var(--purple);font-weight:700;font-size:15px;margin-top:4px}
+.cap{min-height:36px;font-size:20px;margin-top:6px;line-height:1.6}
+.dbar{display:flex;max-width:480px;margin:10px auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;direction:ltr}
+.dbar i{flex:1;height:54px;border-left:2px solid var(--ink);background:#fff;transition:background .35s}
+.dbar i:first-child{border-left:0}.dbar i.a{background:#7b61ff}.dbar i.b{background:#c4b5fd}
+.cgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:32px;min-height:64px;margin:10px 0;direction:ltr}
+.grp{border:3px dashed #c4b5fd;border-radius:14px;padding:6px 10px;transition:all .4s}
+.grp.on{background:#ede9fe;border-color:#7b61ff;border-style:solid;transform:scale(1.08)}
+.box{min-width:126px;height:62px;border:3px solid #c4b5fd;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;transition:.3s}
+.box.full{border-color:#7b61ff;background:#ede9fe}
+.vgrid{display:grid;grid-template-columns:repeat(5,46px);direction:ltr;justify-content:center;font-family:'Rubik';font-size:36px;font-weight:700;text-align:center;row-gap:2px;margin:10px auto}
+.vgrid .cr{font-size:20px;color:#a855f7;height:26px}.vgrid .vl{grid-column:1/-1;border-top:3px solid var(--ink)}
+.vgrid .hl{background:#ede9fe;border-radius:8px}.vgrid .rs{color:#7b61ff}
+.expr{font-size:40px;margin:14px 0}.expr mark{background:#ddd6fe;color:inherit;border-radius:8px;padding:0 6px}
+.grow rect.b{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+.fade{animation:fadein .3s both}@keyframes fadein{from{opacity:0}}
+.fin{display:inline-flex;align-items:center;gap:14px;direction:ltr}
+.fin input{font-size:26px;width:86px;padding:6px;border-radius:12px;border:3px solid #e5e2f3;text-align:center;font-family:'Rubik';font-weight:700;background:#fff}
+.fin input:focus{outline:none;border-color:var(--purple);background:#faf7ff}
+.fin input::placeholder{font-size:14px;color:#a3a3b8}
+.fin .fwl{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fin .fw{width:66px;font-size:30px;border-style:dashed}
+.fin small{font-size:12px;color:var(--muted);line-height:1.2;text-align:center}
+.fstack{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fline{width:100px;height:4px;background:var(--ink);border-radius:2px}
+.fin.sm input{font-size:20px;width:62px;padding:4px}.fin.sm .fw{width:52px}.fin.sm .fline{width:74px}
+.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.bounce{animation:bnc .5s}@keyframes bnc{40%{transform:scale(1.03)}}
+.stars .st{display:inline-block;animation:starIn .55s both}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.wcard{background:#faf7ff;border:2px solid #ede9fe;border-radius:16px;padding:10px;text-align:center}
+.wcard .em{font-size:34px}.wcard .en{font-size:26px;font-weight:800;direction:ltr;font-family:'Rubik';color:#5b21b6}.wcard .he{font-size:18px;color:var(--muted)}
+.say{border:0;background:#ede9fe;border-radius:50%;width:46px;height:46px;font-size:21px;vertical-align:middle;box-shadow:0 3px 0 #d6ccff}
+.say:active{transform:translateY(2px)}
+.spell .em{font-size:60px}.spell .letters{direction:ltr;font-size:48px;font-weight:800;letter-spacing:8px;font-family:'Rubik';color:#7b61ff;min-height:64px}
+.okc{color:var(--ok)}.badc{color:var(--bad);text-decoration:underline}
+.drow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border-radius:14px;margin:4px 0;transition:background .3s}
+.drow.cur{background:#ede9fe}.drow .num{background:var(--purple);color:#fff;border-radius:10px;padding:2px 10px;font-weight:700}
+.drow input{font-size:22px;padding:6px 10px;border-radius:12px;border:3px solid #e5e2f3;width:170px;font-family:'Rubik';font-weight:700}
+.drow input:focus{outline:none;border-color:var(--purple)}
+.drow.ok{box-shadow:0 0 0 3px var(--ok) inset}.drow.bad{box-shadow:0 0 0 3px var(--bad) inset}
+@keyframes starIn{0%{transform:scale(0) rotate(-120deg);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+.bubble{background:#fff;border-radius:20px;padding:14px 18px;position:relative;flex:1;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.secs{display:grid;gap:18px}
+.sec{border-top:8px solid var(--c)}
+.sec h2{display:flex;align-items:center;gap:10px}
+.sec h2 .badge{margin-inline-start:auto;font-size:15px;background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;border:0}
+.path{display:flex;flex-wrap:wrap;gap:12px}
+.node{flex:1 1 150px;border:0;border-radius:20px;padding:14px 10px;background:#f6f4ff;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.07);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:120px;justify-content:center}
+.node .em{font-size:32px}
+.node .t{font-weight:700;font-size:16px;line-height:1.25}
+.node .st{font-size:16px;letter-spacing:2px}
+.node.open{background:color-mix(in srgb,var(--c) 16%,white);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 45%,white)}
+.node.done{background:color-mix(in srgb,var(--c) 30%,white)}
+.node.locked{opacity:.5;filter:grayscale(.8)}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.extra{border:0;text-align:center;padding:20px 12px}
+.extra .em{font-size:40px;display:block}
+.extra b{display:block;font-size:19px;margin:4px 0}
+.extra small{color:var(--muted);font-size:14px}
+.extra.locked{opacity:.55}
+.explain .content{font-size:20px;line-height:1.7}
+.tip{background:#fff7d6;border-radius:16px;padding:12px 16px;margin:12px 0;border-inline-start:6px solid var(--yellow)}
+.ex-box{background:#eefcf9;border-radius:16px;padding:12px 16px;margin:12px 0;border-inline-start:6px solid var(--teal)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.05;font-weight:700}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 .2em .05em}
+.fr>span:last-child{padding-top:.05em}
+.ex{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+.qtext{font-size:23px;line-height:1.6;margin-bottom:10px}
+.qtext .ex{font-size:28px}
+svg.vis{display:block;width:100%;max-width:560px;margin:10px auto;font-family:'Rubik',sans-serif}
+svg.bar{display:block;max-width:100%;height:44px;margin:8px auto}
+.progress{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.dot{width:26px;height:10px;border-radius:5px;background:#e5e2f3}
+.dot.ok{background:var(--ok)}.dot.half{background:var(--yellow)}.dot.bad{background:var(--bad)}.dot.cur{background:var(--purple)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.choice{background:#fff;border:3px solid #e5e2f3;border-radius:18px;padding:14px;font-size:22px;font-weight:700;min-height:64px}
+.choice:hover{border-color:var(--purple)}
+.choice.right{background:#dcfce7;border-color:var(--ok)}
+.choice.wrong{background:#fde2e2;border-color:var(--bad);opacity:.7}
+.inrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.inrow input{font-size:28px;padding:10px 14px;border-radius:16px;border:3px solid #e5e2f3;width:220px;text-align:center;font-family:'Rubik';font-weight:700}
+.inrow input:focus{outline:none;border-color:var(--purple)}
+.keypad{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin:12px auto 0;direction:ltr}
+.keypad button{background:#f1eeff;border:0;border-radius:12px;padding:10px 0;font-size:22px;font-weight:700;font-family:'Rubik'}
+.keypad button.wide{grid-column:span 2;font-size:16px}
+.inhint{text-align:center;color:var(--muted);font-size:15px;margin-top:6px}
+#fb{margin-top:16px}
+.fb{border-radius:18px;padding:14px 18px;font-size:19px;line-height:1.6}
+.fb.good{background:#dcfce7}
+.fb.try{background:#fff3d6}
+.fb.sol{background:#f1e8ff}
+.fb .next{margin-top:12px}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.vert{font-family:'Rubik',monospace;font-size:34px;font-weight:700;direction:ltr;margin:10px auto;width:max-content;line-height:1.35}
+.vert .row{display:flex;justify-content:space-between;gap:18px;letter-spacing:6px}
+.vert .ln{border-top:3px solid var(--ink);margin:2px 0}
+.modal{position:fixed;inset:0;background:rgba(43,45,66,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .card{max-width:720px;width:100%;max-height:92vh;overflow:auto}
+.result{text-align:center}
+.result .stars{font-size:64px;letter-spacing:6px}
+.result .score{font-size:24px;margin:10px 0}
+.cert{background:#fff;border-radius:18px;padding:14px;max-width:760px;margin:0 auto}
+.cert-in{border:6px double #c9a227;border-radius:14px;padding:30px 24px;text-align:center;background:radial-gradient(circle at 50% 0,#fff8db,#fff 60%)}
+.cert h1{font-size:40px;color:#b0861a;margin:6px 0}
+.cert .cname{font-family:'Rubik';font-size:44px;font-weight:800;color:var(--purple);margin:6px 0;border-bottom:2px dashed #e5d28c;display:inline-block;padding:0 30px}
+.cert .cfoot{display:flex;justify-content:space-between;margin-top:26px;color:var(--muted);font-size:16px}
+.cert .medal{font-size:70px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.cbox{text-align:center;padding:18px;border:0}
+.cbox .em{font-size:48px}
+.cbox.off{opacity:.4;filter:grayscale(1)}
+.exq{margin-bottom:14px}
+.exq .num{display:inline-block;background:var(--purple);color:#fff;border-radius:10px;padding:2px 10px;margin-inline-end:8px;font-weight:700}
+.exq .topic{float:left;color:var(--muted);font-size:14px}
+.opt{display:inline-flex;align-items:center;gap:6px;background:#f6f4ff;border-radius:12px;padding:8px 14px;margin:4px;cursor:pointer;font-size:20px}
+.exin{font-size:24px;padding:8px 12px;border-radius:12px;border:3px solid #e5e2f3;width:180px;text-align:center;font-family:'Rubik';font-weight:700}
+.mark{font-size:22px}
+.exq.ok{box-shadow:0 0 0 3px var(--ok) inset}
+.exq.bad{box-shadow:0 0 0 3px var(--bad) inset}
+details{margin-top:8px;background:#f5efff;border-radius:12px;padding:8px 12px}
+summary{cursor:pointer;font-weight:700}
+.secbar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.secbar .tr{flex:1;height:16px;background:#eee;border-radius:8px;overflow:hidden}
+.secbar .fill{height:100%;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:right}
+th{background:#f6f4ff}
+.timer{position:sticky;top:8px;z-index:5;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;z-index:60;font-size:17px}
+.confetti{position:fixed;top:-40px;font-size:28px;z-index:70;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+.welcome{text-align:center;max-width:560px;margin:40px auto}
+.welcome input{font-size:26px;padding:12px 16px;border-radius:16px;border:3px solid #e5e2f3;width:100%;text-align:center;margin:14px 0;font-family:inherit}
+.foot{text-align:center;margin-top:26px}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:16px}
+@media (max-width:600px){body{font-size:17px}.qtext{font-size:20px}.hello{font-size:23px}.keypad button{font-size:19px}}
+@media print{body{background:#fff}body *{visibility:hidden}#printable,#printable *{visibility:visible}#printable{position:absolute;inset:0;margin:0}.noprint{display:none!important}.modal{background:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= utilities ================= */
+const EXAM_DATE=new Date(2026,11,31);
+const STORE='mathquest5_v1';
+const N_Q=8;
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const E=h=>`<span class="ex">${h}</span>`;
+const M=(w,n,d)=>`<span class="ex">${w}${F(n,d)}</span>`;
+const X=' × ', DV=' : ', MI=' − ';
+function fracOrMixed(n,d){if(n%d===0)return E(n/d);if(n>d)return `${F(n,d)} = ${M(Math.floor(n/d),n%d,d)}`;return F(n,d)}
+function parseAns(s){
+ s=String(s||'').trim().replace(/\s+/g,' ').replace(/[\\÷]/g,'/');
+ let m;
+ if(m=s.match(/^(\d+) (\d+) ?\/ ?(\d+)$/)){const w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return[w*d+n,d]}
+ if(m=s.match(/^(\d+) ?\/ ?(\d+)$/)){if(!+m[2])return null;return[+m[1],+m[2]]}
+ if(m=s.match(/^-?\d+$/))return[+s,1];
+ return null;
+}
+const eqR=(a,b)=>a[0]*b[1]===b[0]*a[1];
+function mc(correct,wrongs){const opts=[correct];for(const w of wrongs){if(w!=null&&!opts.includes(w)&&opts.length<4)opts.push(w)}const sh=shuffle(opts.slice());return{choices:sh,ans:sh.indexOf(correct)}}
+const PLACES=['אחדות','עשרות','מאות','אלפים','עשרות אלפים'];
+
+/* ================= SVG helpers ================= */
+function numLine(units,d,marks){
+ const W=600,H=110,x0=45,x1=555,total=units*d,step=(x1-x0)/total;
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="vis" dir="ltr"><line x1="${x0-20}" y1="62" x2="${x1+20}" y2="62" stroke="#2b2d42" stroke-width="3" stroke-linecap="round"/>`;
+ for(let i=0;i<=total;i++){const x=x0+i*step,big=i%d===0;s+=`<line x1="${x}" y1="${big?47:53}" x2="${x}" y2="${big?77:71}" stroke="#2b2d42" stroke-width="${big?3.5:2}"/>`;if(big)s+=`<text x="${x}" y="102" text-anchor="middle" font-size="24" font-weight="700" fill="#2b2d42">${i/d}</text>`}
+ (marks||[]).forEach(m=>{const x=x0+m.k*step,c=m.color||'#a855f7';s+=`<path d="M${x-9} 25 h18 l-9 17 z" fill="${c}"/>`;if(m.label)s+=`<text x="${x}" y="19" text-anchor="middle" font-size="21" font-weight="700" fill="${c}">${m.label}</text>`});
+ return s+'</svg>';
+}
+function bar(d,k,c='#a855f7'){const w=Math.min(44,480/d);let s=`<svg viewBox="0 0 ${d*w+4} ${w+4}" class="bar" style="height:${w+4}px" dir="ltr">`;for(let i=0;i<d;i++)s+=`<rect x="${2+i*w}" y="2" width="${w}" height="${w}" fill="${i<k?c:'#fff'}" stroke="#2b2d42" stroke-width="2"/>`;return s+'</svg>'}
+function angleSvg(deg,rot){
+ rot=rot||0;const cx=170,cy=135,L=115,rad=a=>a*Math.PI/180;
+ const p=(a,r)=>[cx+r*Math.cos(rad(a)),cy-r*Math.sin(rad(a))];
+ const [x1,y1]=p(rot,L),[x2,y2]=p(rot+deg,L);
+ let s=`<svg viewBox="0 0 340 270" class="vis" style="max-width:340px" dir="ltr">`;
+ if(deg===90){const [a1,b1]=p(rot,24),[a2,b2]=p(rot+90,24);const cxp=a1+a2-cx,cyp=b1+b2-cy;s+=`<path d="M${a1} ${b1} L${cxp} ${cyp} L${a2} ${b2}" fill="none" stroke="#a855f7" stroke-width="3"/>`}
+ else{const r=36,[a1,b1]=p(rot,r),[a2,b2]=p(rot+deg,r);s+=`<path d="M${a1} ${b1} A${r} ${r} 0 ${deg>180?1:0} 0 ${a2} ${b2}" fill="none" stroke="#a855f7" stroke-width="3"/>`}
+ s+=`<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#7b61ff" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#7b61ff" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#2b2d42"/>`;
+ return s+'</svg>';
+}
+function rectSvg(w,h,o={}){
+ const sc=Math.min(210/w,140/h,26),W=w*sc,H=h*sc,x=(330-W)/2,y=(210-H)/2;
+ let s=`<svg viewBox="0 0 360 230" class="vis" style="max-width:420px" dir="ltr"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${o.fill||'#ece7ff'}" stroke="#7b61ff" stroke-width="3"/>`;
+ if(o.grid){for(let i=1;i<w;i++)s+=`<line x1="${x+i*sc}" y1="${y}" x2="${x+i*sc}" y2="${y+H}" stroke="#b9adff" stroke-width="1"/>`;for(let j=1;j<h;j++)s+=`<line x1="${x}" y1="${y+j*sc}" x2="${x+W}" y2="${y+j*sc}" stroke="#b9adff" stroke-width="1"/>`}
+ if(o.labels!==false){s+=`<text x="${x+W/2}" y="${y+H+26}" text-anchor="middle" font-size="21" font-weight="700" fill="#2b2d42">${o.wl!=null?o.wl:w}</text><text x="${x+W+10}" y="${y+H/2+7}" font-size="21" font-weight="700" fill="#2b2d42">${o.hl!=null?o.hl:h}</text>`}
+ if(o.vertices){const t=(tx,ty,l)=>`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="22" font-weight="800" fill="#a855f7">${l}</text>`;s+=t(x-14,y-6,'A')+t(x+W+14,y-6,'B')+t(x+W+14,y+H+22,'C')+t(x-14,y+H+22,'D')}
+ if(o.diag){s+=`<line x1="${x}" y1="${y}" x2="${x+W}" y2="${y+H}" stroke="#a855f7" stroke-width="3" stroke-dasharray="7 5"/><line x1="${x+W}" y1="${y}" x2="${x}" y2="${y+H}" stroke="#a855f7" stroke-width="3" stroke-dasharray="7 5"/>`}
+ return s+'</svg>';
+}
+function linesSvg(type){
+ const a=R(0,170),cx=170,cy=110,L=95,rad=v=>v*Math.PI/180;
+ const seg=(ang,ox,oy,c)=>{const dx=L*Math.cos(rad(ang)),dy=-L*Math.sin(rad(ang));return `<line x1="${ox-dx}" y1="${oy-dy}" x2="${ox+dx}" y2="${oy+dy}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`};
+ let s=`<svg viewBox="0 0 340 220" class="vis" style="max-width:340px" dir="ltr">`;
+ if(type==='par'){const nx=Math.sin(rad(a))*35,ny=Math.cos(rad(a))*35;s+=seg(a,cx-nx,cy-ny,'#7b61ff')+seg(a,cx+nx,cy+ny,'#a855f7')}
+ else if(type==='perp'){s+=seg(a,cx,cy,'#7b61ff')+seg(a+90,cx+R(-25,25),cy+R(-15,15),'#a855f7')}
+ else{s+=seg(a,cx,cy,'#7b61ff')+seg(a+pick([40,50,130,140]),cx+R(-20,20),cy+R(-15,15),'#a855f7')}
+ return s+'</svg>';
+}
+function polySvg(n,diag){
+ const cx=170,cy=112,r=88,pts=[];const off=-90+(n%2===0?180/n:0);
+ for(let i=0;i<n;i++){const a=(off+i*360/n)*Math.PI/180;pts.push([cx+r*Math.cos(a),cy-r*Math.sin(a)])}
+ let s=`<svg viewBox="0 0 340 225" class="vis" style="max-width:320px" dir="ltr"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#ece7ff" stroke="#7b61ff" stroke-width="4"/>`;
+ if(diag)for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;s+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#a855f7" stroke-width="3" stroke-dasharray="7 5"/>`}
+ pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#2b2d42"/>`);
+ return s+'</svg>';
+}
+function barChart(title,cats,vals,step){
+ const W=600,H=320,left=62,right=580,top=50,bottom=262;
+ let maxV=Math.ceil(Math.max(...vals)/step)*step+step;
+ const y=v=>bottom-(v/maxV)*(bottom-top);
+ const colors=['#7b61ff','#16b8a6','#ffc93c','#ff8c42','#a855f7'];
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="vis" style="max-width:620px" dir="ltr"><text x="${W/2}" y="28" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2d42">${title}</text>`;
+ for(let v=0;v<=maxV;v+=step){s+=`<line x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}" stroke="#ddd" stroke-width="1.5"/><text x="${left-10}" y="${y(v)+6}" text-anchor="end" font-size="17" fill="#2b2d42">${v}</text>`}
+ const slot=(right-left)/cats.length,bw=slot*.55;
+ cats.forEach((c,i)=>{const bx=left+i*slot+(slot-bw)/2;s+=`<rect class="b" style="animation-delay:${i*.25}s" x="${bx}" y="${y(vals[i])}" width="${bw}" height="${bottom-y(vals[i])}" fill="${colors[i%5]}" rx="4"/><text x="${bx+bw/2}" y="${bottom+28}" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2d42">${c}</text>`});
+ s+=`<line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" stroke="#2b2d42" stroke-width="2.5"/><line x1="${left}" y1="${top-10}" x2="${left}" y2="${bottom}" stroke="#2b2d42" stroke-width="2.5"/>`;
+ return s+'</svg>';
+}
+function vert(a,b,op){return `<div class="vert"><div class="row"><span></span><span>${a}</span></div><div class="row"><span>${op}</span><span>${b}</span></div><div class="ln"></div><div class="row"><span></span><span style="color:#a855f7">?</span></div></div>`}
+
+/* ================= column-by-column solutions ================= */
+function colAdd(a,b){const A=String(a).split('').reverse().map(Number),B=String(b).split('').reverse().map(Number);let c=0,out=[];const n=Math.max(A.length,B.length);for(let i=0;i<n;i++){const x=A[i]||0,y=B[i]||0,s=x+y+c;out.push(`<b>${PLACES[i]}:</b> ${E(x+' + '+y+(c?' + 1':''))} = ${s}${s>=10?` → כותבים ${s%10}, מעבירים 1 הלאה`:''}`);c=s>=10?1:0}if(c)out.push('בסוף כותבים את ה־1 שהעברנו.');return out}
+function colSub(a,b){const A=String(a).split('').reverse().map(Number),B=String(b).split('').reverse().map(Number);let br=0,out=[];for(let i=0;i<A.length;i++){let x=A[i]-br;const y=B[i]||0;if(i>=B.length&&br===0){continue}if(x<y){out.push(`<b>${PLACES[i]}:</b> ${x<0?'כאן נשאר 0 ופרטנו ממנו':E(x)+' קטן מ־'+E(y)}, לכן פורטים 1 מהעמודה הבאה → ${E((x+10)+MI+y)} = ${x+10-y}`);br=1}else{out.push(`<b>${PLACES[i]}:</b> ${E(x+MI+y)} = ${x-y}`);br=0}}return out}
+function colMul(a,b){const A=String(a).split('').reverse().map(Number);let c=0,out=[];A.forEach((d,i)=>{const p=d*b+c,last=i===A.length-1;out.push(`<b>${PLACES[i]}:</b> ${E(d+X+b+(c?' + '+c:''))} = ${p}${!last&&p>=10?` → כותבים ${p%10}, מעבירים ${Math.floor(p/10)}`:''}`);c=Math.floor(p/10)});return out}
+
+
+/* ================= sound ================= */
+let AC;function ac(){if(typeof S==='undefined'||!S.sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f,start,dur,type='sine',vol=.14,slide){const a=ac();if(!a)return;const t0=a.currentTime+start,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+const SFX={
+ hop:()=>tone(380,0,.2,'triangle',.12,950),
+ pop:()=>tone(620,0,.1,'sine',.15,1250),
+ tick:()=>tone(1300,0,.05,'triangle',.05),
+ click:()=>tone(880,0,.05,'sine',.06,1100),
+ hint:()=>{tone(700,0,.12,'sine',.1,900);tone(900,.1,.16,'sine',.08,1200)},
+ correct:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.075,.24,'triangle',.13));tone(2093,.3,.35,'sine',.05);tone(2637,.36,.3,'sine',.04)},
+ wrong:()=>{tone(392,0,.2,'triangle',.11,349);tone(330,.17,.32,'triangle',.1,262)},
+ star:()=>{tone(1319,0,.12,'sine',.1);tone(1760,.08,.3,'sine',.09);tone(2637,.14,.25,'sine',.03)},
+ fanfare:()=>{[[523,0],[659,.13],[784,.26],[1047,.42],[784,.58],[1047,.7]].forEach(([f,t])=>{tone(f,t,.3,'square',.05);tone(f/2,t,.3,'triangle',.06)});[1047,1319,1568,2093].forEach((f,i)=>tone(f,.7+i*.03,.9,'triangle',.06))}
+};
+function beep(ok){ok?SFX.correct():SFX.wrong()}
+
+/* ================= animated demos ================= */
+const DEMOS={};
+function demoBox(n){return `<div class="demo-wrap"><div class="demo" data-demo="${n}"></div><button class="replay" onclick="playDemo(this.previousElementSibling)">🔁 הצגה חוזרת</button></div>`}
+function playDemo(el){(el._t||[]).forEach(clearTimeout);el._t=[];const at=(ms,fn)=>el._t.push(setTimeout(()=>{if(el.isConnected)fn()},ms));try{DEMOS[el.dataset.demo](el,at)}catch(e){console.error(e)}}
+function initDemos(root){(root||document).querySelectorAll('.demo').forEach(playDemo)}
+function cap(el,h){const c=el.querySelector('.cap');if(!c)return;c.innerHTML=h;c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade')}
+
+DEMOS.frog=(el,at)=>{const d=5,k=3,x0=45,st=(555-45)/d;
+ el.innerHTML=numLine(1,d,[]).replace('</svg>',`<g class="frog" style="transform:translate(${x0}px,0px)"><text x="0" y="42" text-anchor="middle" font-size="34">🐸</text></g></svg>`)+`<div class="cap">הצפרדע מתחילה ב־0. בין 0 ל־1 יש 5 קפיצות שוות…</div>`;
+ const g=el.querySelector('.frog');
+ for(let i=1;i<=k;i++)at(900+i*1000,()=>{const a=x0+(i-1)*st,b=x0+i*st;g.animate([{transform:`translate(${a}px,0px)`},{transform:`translate(${(a+b)/2}px,-30px)`},{transform:`translate(${b}px,0px)`}],{duration:520,easing:'ease-in-out',fill:'forwards'});SFX.hop();cap(el,`קפיצה ${i} ← ${F(i,d)}`)});
+ at(900+(k+1)*1000,()=>{cap(el,`3 קפיצות מתוך 5 ← הצפרדע נמצאת ב־<b>${F(3,5)}</b> 🎉`);SFX.star()})};
+
+DEMOS.addBars=(el,at)=>{el.innerHTML=`<div class="dbar">${'<i></i>'.repeat(8)}</div><div class="cap">פיצה חתוכה ל־8 חלקים שווים 🍕</div>`;const c=el.querySelectorAll('.dbar i');
+ [0,1].forEach((j,n)=>at(1000+n*500,()=>{c[j].className='a';SFX.pop()}));at(2100,()=>cap(el,`את אכלת ${F(2,8)}`));
+ [2,3,4].forEach((j,n)=>at(3200+n*500,()=>{c[j].className='b';SFX.pop()}));at(4800,()=>cap(el,`וחברה שלך אכלה עוד ${F(3,8)}`));
+ at(6100,()=>{cap(el,`${E(F(2,8)+' + '+F(3,8)+' = '+F(5,8))} – סופרים חתיכות: 2 + 3 = 5. הן נשארות שמיניות!`);SFX.star()})};
+
+DEMOS.compare=(el,at)=>{el.innerHTML=`<div class="dbar">${'<i></i>'.repeat(3)}</div><div class="dbar">${'<i></i>'.repeat(8)}</div><div class="cap">שתי עוגות בדיוק באותו גודל 🎂🎂</div>`;const b=el.querySelectorAll('.dbar');
+ at(1200,()=>cap(el,'את העליונה חתכו ל־3 חלקים, ואת התחתונה ל־8'));
+ at(2800,()=>{b[0].children[0].className='a';SFX.pop();cap(el,`חתיכה אחת מתוך 3: ${F(1,3)}`)});
+ at(4300,()=>{b[1].children[0].className='b';SFX.pop();cap(el,`חתיכה אחת מתוך 8: ${F(1,8)}`)});
+ at(5800,()=>{cap(el,`${F(1,3)} גדול יותר! פחות חלקים ← כל חלק גדול יותר`);SFX.star()})};
+
+DEMOS.candies=(el,at)=>{el.innerHTML=`<div class="cgrid"></div><div class="cap">יש 12 סוכריות. כמה זה ${F(2,3)} מהן?</div>`;const g=el.querySelector('.cgrid');
+ for(let i=0;i<12;i++)at(400+i*130,()=>{g.insertAdjacentHTML('beforeend','<span class="fade">🍬</span>');if(i%2===0)SFX.tick()});
+ at(2700,()=>{g.innerHTML=[0,1,2].map(()=>'<div class="grp fade">🍬🍬🍬🍬</div>').join('');SFX.pop();cap(el,`המכנה הוא 3 ← מחלקים ל־3 ערימות שוות: ${E('12 : 3 = 4')}`)});
+ at(5000,()=>{g.children[0].classList.add('on');SFX.pop()});
+ at(5700,()=>{g.children[1].classList.add('on');SFX.pop();cap(el,`המונה הוא 2 ← לוקחים 2 ערימות: ${E('4 × 2 = 8')}`)});
+ at(7200,()=>{cap(el,`${F(2,3)} מ־12 הם <b>8</b> סוכריות 🎉`);SFX.star()})};
+
+DEMOS.boxes=(el,at)=>{el.innerHTML=`<div class="cgrid"><div class="box"></div><div class="box"></div><div class="box"></div></div><div class="cap">${F(7,3)}: יש 7 קאפקייקס, ובכל קופסה נכנסים 3</div>`;const bx=el.querySelectorAll('.box');
+ for(let i=0;i<7;i++)at(1300+i*560,()=>{const b=bx[Math.floor(i/3)];b.insertAdjacentHTML('beforeend','<span class="fade">🧁</span>');SFX.pop();if(i%3===2){b.classList.add('full');SFX.tick()}});
+ at(5600,()=>cap(el,`2 קופסות מלאות ← 2 שלמים, ועוד 1 מתוך 3 ← ${F(1,3)}`));
+ at(7000,()=>{cap(el,`${E(F(7,3)+' = ')}${M(2,1,3)} 🎉`);SFX.star()})};
+
+DEMOS.vert=(el,at)=>{const top=['','','3','4','7'],mid=['×','','','','6'];
+ let h='<div class="vgrid">'+[0,1,2,3,4].map(c=>`<span class="cr" data-c="${c}"></span>`).join('')+top.map((v,c)=>`<span data-c="${c}">${v}</span>`).join('')+mid.map((v,c)=>`<span data-c="${c}" ${c===4?'id="six"':''}>${v}</span>`).join('')+'<div class="vl"></div>'+[0,1,2,3,4].map(c=>`<span class="rs" data-c="${c}"></span>`).join('')+'</div><div class="cap">מתחילים מימין – מהאחדות 👉</div>';
+ el.innerHTML=h;const q=(k,c)=>el.querySelector(`.${k}[data-c="${c}"]`);
+ const hl=c=>{el.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('hl',+x.dataset.c===c&&!x.classList.contains('cr')&&!x.classList.contains('rs')));el.querySelector('#six').classList.add('hl')};
+ const st=colMul(347,6);
+ at(1400,()=>{hl(4);SFX.pop();cap(el,st[0])});at(2600,()=>{q('rs',4).textContent='2';q('cr',3).textContent='4';SFX.tick()});
+ at(4200,()=>{hl(3);SFX.pop();cap(el,st[1])});at(5400,()=>{q('rs',3).textContent='8';q('cr',2).textContent='2';SFX.tick()});
+ at(7000,()=>{hl(2);SFX.pop();cap(el,st[2])});at(8200,()=>{q('rs',2).textContent='0';q('rs',1).textContent='2';SFX.tick()});
+ at(9400,()=>{hl(-1);el.querySelector('#six').classList.remove('hl');cap(el,`התשובה: <b>${E('347 × 6 = 2082')}</b> 🎉`);SFX.star()})};
+
+DEMOS.order=(el,at)=>{el.innerHTML=`<div class="expr"><span class="ex">5 + 3 × 4</span></div><div class="cap">מה עושים קודם? 🤔</div>`;const ex=el.querySelector('.expr .ex');
+ at(1500,()=>{ex.innerHTML='5 + <mark>3 × 4</mark>';SFX.pop();cap(el,'קודם <b>כפל</b>: 3 × 4 = 12')});
+ at(3600,()=>{ex.innerHTML='<mark>5 + 12</mark>';SFX.pop();cap(el,'עכשיו <b>חיבור</b>: 5 + 12')});
+ at(5600,()=>{ex.innerHTML='17';SFX.star();cap(el,'התשובה <b>17</b> 🎉 (ולא 32!)')})};
+
+DEMOS.chart=(el,at)=>{el.innerHTML=`<div class="grow">${barChart('ציורים שצייר כל ילד',['דני','רוני','גלי'],[6,10,4],2)}</div><div class="cap">העמודות עולות…</div>`;
+ [0,250,500].forEach(t=>at(t+100,()=>SFX.pop()));
+ at(2000,()=>{const svg=el.querySelector('svg'),r=svg.querySelectorAll('rect.b')[1],y=+r.getAttribute('y'),x=+r.getAttribute('x');svg.insertAdjacentHTML('beforeend',`<line class="fade" x1="${x}" y1="${y}" x2="62" y2="${y}" stroke="#a855f7" stroke-width="3" stroke-dasharray="8 6"/>`);SFX.hop();cap(el,'מהקצה של העמודה של רוני – ישר שמאלה אל הציר ← <b>10</b>')});
+ at(4600,()=>{cap(el,'רוני 10, דני 6 ← רוני צייר <b>4 יותר</b> (10 − 6 = 4)');SFX.star()})};
+
+DEMOS.angle=(el,at)=>{el.innerHTML=`<div class="ah"></div><div class="cap"></div>`;const h=el.querySelector('.ah');
+ const nm=d=>d<90?'חדה':d===90?'ישרה':d<180?'קהה':'שטוחה';let prev='';
+ const seq=[];for(let d=10;d<90;d+=4)seq.push(d);seq.push(90);for(let d=94;d<180;d+=4)seq.push(d);seq.push(180);
+ let t=300;seq.forEach(d=>{at(t,()=>{h.innerHTML=angleSvg(d,0);cap(el,`<b>${d}°</b> – זווית <b>${nm(d)}</b>`);const n=nm(d);if(n!==prev){prev=n;(n==='ישרה'||n==='שטוחה')?SFX.star():SFX.pop()}});t+=(d===46||d===90||d===134)?1700:70});
+ at(t+400,()=>cap(el,'חדה < 90° · ישרה = 90° · קהה בין 90° ל־180° · שטוחה = 180°'))};
+
+DEMOS.lines=(el,at)=>{el.innerHTML=`<svg viewBox="0 0 340 200" class="vis" style="max-width:360px" dir="ltr"><line id="l1" x1="170" y1="70" x2="170" y2="70" stroke="#7b61ff" stroke-width="6" stroke-linecap="round"/><line id="l2" x1="170" y1="130" x2="170" y2="130" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/><g id="sq"></g></svg><div class="cap">שני ישרים מקבילים – כמו פסי רכבת 🛤️</div>`;
+ const l1=el.querySelector('#l1'),l2=el.querySelector('#l2'),set=(l,a,b,c,d)=>{l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',d)};
+ for(let i=1;i<=15;i++)at(300+i*90,()=>{set(l1,170-i*10,70,170+i*10,70);set(l2,170-i*10,130,170+i*10,130);if(i%5===0)SFX.tick()});
+ at(2100,()=>{cap(el,'ממשיכים… ממשיכים… והם <b>אף פעם לא נפגשים</b> ← מקבילים ∥');SFX.star()});
+ at(4600,()=>{set(l1,20,100,320,100);cap(el,'ועכשיו – ישר שחוצה אותו…');SFX.pop()});
+ for(let k=0;k<=14;k++)at(5200+k*100,()=>{const a=(20+k*5)*Math.PI/180,L=90;set(l2,170-L*Math.cos(a),100+L*Math.sin(a),170+L*Math.cos(a),100-L*Math.sin(a))});
+ at(6900,()=>{el.querySelector('#sq').innerHTML='<path class="fade" d="M170 80 h20 v20" fill="none" stroke="#16b8a6" stroke-width="3.5"/>';cap(el,'נפגשים בזווית ישרה (90°) ← <b>מאונכים</b> ⊥');SFX.star()})};
+
+DEMOS.area=(el,at)=>{const w=5,h=3,s=44,x=(360-w*s)/2,y=24;
+ el.innerHTML=`<svg viewBox="0 0 360 190" class="vis" style="max-width:420px" dir="ltr"><g id="cells"></g><rect x="${x}" y="${y}" width="${w*s}" height="${h*s}" fill="none" stroke="#7b61ff" stroke-width="4"/><text id="ant" x="${x}" y="${y}" font-size="26" text-anchor="middle" dominant-baseline="middle">🐜</text></svg><div class="cap">מלבן 5 על 3. הנמלה הולכת מסביב…</div>`;
+ const ant=el.querySelector('#ant'),cells=el.querySelector('#cells'),path=[];
+ for(let i=0;i<=w;i++)path.push([x+i*s,y]);for(let j=1;j<=h;j++)path.push([x+w*s,y+j*s]);for(let i=w-1;i>=0;i--)path.push([x+i*s,y+h*s]);for(let j=h-1;j>=0;j--)path.push([x,y+j*s]);
+ path.forEach((p,i)=>at(600+i*320,()=>{ant.setAttribute('x',p[0]);ant.setAttribute('y',p[1]);if(i>0){SFX.tick();cap(el,`היקף: <b>${i}</b>`)}}));
+ const T=600+path.length*320;
+ at(T,()=>{cap(el,`ההיקף = ${E('5 + 3 + 5 + 3 = 16')} 🐜`);SFX.star()});
+ let n=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=++n;at(T+1600+k*230,()=>{if(k===1)ant.setAttribute('x',-60);cells.insertAdjacentHTML('beforeend',`<g class="fade"><rect x="${x+i*s+3}" y="${y+j*s+3}" width="${s-6}" height="${s-6}" rx="6" fill="#ddd6fe"/><text x="${x+i*s+s/2}" y="${y+j*s+s/2+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#5b21b6">${k}</text></g>`);SFX.pop();cap(el,`שטח: <b>${k}</b> ריבועים`)})}
+ at(T+1600+16*230+300,()=>{cap(el,`השטח = ${E('5 × 3 = 15')} ריבועים (סמ״ר) 🎉`);SFX.star()})};
+
+/* ================= fraction input ================= */
+let curF=null;
+const isNum=q=>q.inputType==='num'||(q.ans&&q.ans[1]===1);
+function fracIn(p,sm){const a=`inputmode="numeric" autocomplete="off" onfocus="curF=this"`;return `<div class="fin ${sm?'sm':''}"><label class="fwl"><input id="${p}w" class="fw" ${a}><small>שלמים<br>(רק אם יש)</small></label><div class="fstack"><input id="${p}n" ${a} placeholder="מונה"><div class="fline"></div><input id="${p}d" ${a} placeholder="מכנה"></div></div>`}
+function readFrac(p){const g=k=>(document.getElementById(p+k)?.value||'').trim();const w=g('w'),n=g('n'),d=g('d');if(!w&&!n&&!d)return '';if((n&&!d)||(!n&&d))return null;return n?((w?w+' ':'')+n+'/'+d):w}
+function rawHtml(raw){return E(esc(raw).replace(/(\d+)\/(\d+)/,(m,a,b)=>F(a,b)))}
+
+/* ================= levels ================= */
+const SECTIONS=[
+ {id:'frac',name:'שברים פשוטים',icon:'🍕',color:'#a855f7',levels:['fracLine','fracOfQty','fracAdd','fracCompare','fracMixed']},
+ {id:'nat',name:'מספרים טבעיים',icon:'🔢',color:'#7b61ff',levels:['vertical','order','words']},
+ {id:'geo',name:'גאומטריה',icon:'📐',color:'#16b8a6',levels:['angles','lines','area']}
+];
+const LV={};
+
+LV.fracLine={title:'שברים על ישר המספרים',emoji:'📏',
+explain:`${demoBox('frog')}<p>ישר המספרים הוא כמו סרגל ארוך. בין 0 ל־1 יש <b>שלם אחד</b>.</p>
+<p>אם מחלקים את הקטע שבין 0 ל־1 ל־<b>4 חלקים שווים</b>, כל חלק הוא רבע: ${F(1,4)}</p>
+${numLine(1,4,[{k:3,label:'?'}])}
+<p>החץ נמצא אחרי <b>3</b> חלקים, לכן הוא מסמן ${F(3,4)}.</p>
+<div class="tip">🔑 <b>המכנה</b> (המספר שלמטה) = לכמה חלקים שווים חילקו כל שלם.<br>🔑 <b>המונה</b> (המספר שלמעלה) = כמה חלקים סופרים מה־0 עד החץ.</div>
+<p>אחרי ה־1 ממשיכים לספור באותו גודל קפיצה: ${F(5,4)} = ${M(1,1,4)} (שלם אחד ועוד רבע).</p>`,
+simple:`${demoBox('frog')}<p>בואי נדמיין צפרדע 🐸 שקופצת על ישר המספרים.</p>
+${numLine(1,5,[{k:2,label:'🐸'}])}
+<p><b>שלב 1:</b> ספרי כמה קפיצות קטנות יש מ־0 עד 1. כאן יש <b>5</b>. זה המספר <b>למטה</b>.</p>
+<p><b>שלב 2:</b> ספרי כמה קפיצות עשתה הצפרדע מ־0 עד המקום שלה. היא קפצה <b>2</b>. זה המספר <b>למעלה</b>.</p>
+<p>לכן היא נמצאת ב־${F(2,5)} 🎉</p>
+<div class="tip">💡 טיפ: סופרים <b>רווחים</b> (קפיצות), לא קווים!</div>`,
+gen(){const t=R(0,2);
+ if(t===0){const d=R(3,10),k=R(1,d-1);return{q:'איזה שבר מסומן בחץ על ישר המספרים?',vis:numLine(1,d,[{k}]),kind:'input',ans:[k,d],hint:'ספרי לכמה חלקים שווים מחולק הקטע שבין 0 ל־1. זה המכנה (למטה).',sol:`הקטע בין 0 ל־1 מחולק ל־<b>${d}</b> חלקים שווים, והחץ נמצא אחרי <b>${k}</b> חלקים. לכן התשובה ${F(k,d)}`}}
+ if(t===1){const d=R(2,6);let k=R(d+1,2*d-1);return{q:'איזה מספר מסומן בחץ? (אפשר לכתוב שבר או מספר מעורב)',vis:numLine(2,d,[{k}]),kind:'input',ans:[k,d],hint:'כל שלם מחולק לאותו מספר חלקים. החץ עבר כבר את ה־1!',sol:`כל שלם מחולק ל־${d} חלקים. מ־0 עד החץ יש ${k} חלקים: ${F(k,d)} = ${M(1,k-d,d)}`}}
+ const d=R(4,8);const ks=shuffle([...Array(d-1).keys()].map(i=>i+1)).slice(0,3).sort((a,b)=>a-b);const L=['א','ב','ג'];const ti=R(0,2);
+ return{q:`איזו אות מסמנת את השבר ${F(ks[ti],d)}?`,vis:numLine(1,d,ks.map((k,i)=>({k,label:L[i],color:['#a855f7','#ff8c42','#16b8a6'][i]}))),kind:'choice',choices:L,ans:ti,hint:`המכנה הוא ${d}, אז כל קפיצה היא ${F(1,d)}. ספרי ${ks[ti]} קפיצות מה־0.`,sol:`סופרים ${ks[ti]} קפיצות מה־0 ומגיעים לאות <b>${L[ti]}</b>.`}}
+};
+
+LV.fracAdd={title:'חיבור וחיסור שברים',emoji:'➕',
+explain:`${demoBox('addBars')}<p>כשלשני השברים יש <b>אותו מכנה</b> (אותו מספר למטה) – זה ממש קל!</p>
+<div class="ex-box">${E(F(2,7)+' + '+F(3,7)+' = '+F(5,7))}<br>מחברים רק את המונים: 2 + 3 = 5. המכנה <b>נשאר</b> 7.</div>
+${bar(7,2,'#a855f7')}${bar(7,5,'#7b61ff')}
+<div class="ex-box">${E(F(6,8)+MI+F(1,8)+' = '+F(5,8))}<br>בחיסור – מחסירים רק את המונים: 6 − 1 = 5.</div>
+<div class="tip">⚠️ <b>לא</b> מחברים את המכנים! שביעית ועוד שביעית זה שתי שביעיות, לא ארבע־עשריות.</div>
+<p>ואם צריך להחסיר מ־1? זוכרים ש־1 = ${F(8,8)} (שלם שלם 🙂): ${E('1'+MI+F(3,8)+' = '+F(8,8)+MI+F(3,8)+' = '+F(5,8))}</p>
+<div class="ex-box"><b>השלמה ל־1:</b> ${E(F(3,8)+' + ? = 1')} ← לשלם יש 8 שמיניות, יש לנו 3, חסרות <b>5</b>: התשובה ${F(5,8)}.<br>וגם במספר מעורב: ${E('2'+F(1,4)+' + ? = 3')} ← ל־${F(1,4)} חסרים ${F(3,4)} כדי להשלים שלם.</div>`,
+simple:`<p>דמייני פיצה 🍕 חתוכה ל־8 משולשים. כל משולש הוא ${F(1,8)}.</p>
+<p>אכלת 2 משולשים ואחותך אכלה 3 משולשים. כמה משולשים אכלתן? 2 + 3 = <b>5</b> משולשים.</p>
+<p>הפיצה לא השתנתה – היא עדיין חתוכה ל־8! לכן אכלתן ${F(5,8)}.</p>
+${bar(8,5,'#ffc93c')}
+<div class="tip">💡 המספר למטה אומר <b>איזה סוג חתיכה</b> (שמיניות). הוא לא משתנה. סופרים רק כמה חתיכות יש – המספר למעלה.</div>`,
+gen(){const t=R(0,6);
+ if(t===5){const d=R(3,12),a=R(1,d-1);return{q:`<b>השלמה ל־1:</b> מה חסר? ${E(F(a,d)+' + ? = 1')}`,kind:'input',ans:[d-a,d],hint:`שלם אחד = ${F(d,d)}. כמה חלקים חסרים ל־${a} כדי להגיע ל־${d}?`,sol:`${E('1 = '+F(d,d))}. חסרים ${E(d+MI+a+' = '+(d-a))} חלקים, לכן ${E(F(a,d)+' + '+F(d-a,d)+' = 1')}`}}
+ if(t===6){const d=R(3,9),r=R(1,d-1),w=R(1,4);return{q:`<b>השלמה לשלם:</b> מה חסר? ${E(M(w,r,d).replace(/<\/?span class="ex">/g,'')+' + ? = '+(w+1))}`,kind:'input',ans:[d-r,d],hint:`השלמים כבר שם (${w}). כמה חסר לשבר ${F(r,d)} כדי להגיע לשלם נוסף?`,sol:`ל־${F(r,d)} חסר ${F(d-r,d)} כדי להיות שלם (${E(F(r,d)+' + '+F(d-r,d)+' = '+F(d,d)+' = 1')}). לכן ${E(M(w,r,d).replace(/<\/?span class="ex">/g,'')+' + '+F(d-r,d)+' = '+(w+1))}`}}
+ if(t===0){const d=R(4,12),a=R(1,d-2),b=R(1,d-1-a);return{q:`פתרי: ${E(F(a,d)+' + '+F(b,d)+' = ?')}`,kind:'input',ans:[a+b,d],hint:'המכנה זהה – מחברים רק את המונים (המספרים למעלה).',sol:`המכנה זהה (${d}), מחברים את המונים: ${a} + ${b} = ${a+b}. התשובה: ${F(a+b,d)}`}}
+ if(t===1){const d=R(4,12),a=R(2,d-1),b=R(1,a-1);return{q:`פתרי: ${E(F(a,d)+MI+F(b,d)+' = ?')}`,kind:'input',ans:[a-b,d],hint:'מחסירים רק את המונים. המכנה נשאר.',sol:`${a} − ${b} = ${a-b}, המכנה נשאר ${d}. התשובה: ${F(a-b,d)}`}}
+ if(t===2){const d=R(3,10),a=R(1,d-1);return{q:`פתרי: ${E('1'+MI+F(a,d)+' = ?')}`,kind:'input',ans:[d-a,d],hint:`כתבי את 1 כשבר עם מכנה ${d}: ${F(d,d)}`,sol:`${E('1 = '+F(d,d))}, ולכן ${E(F(d,d)+MI+F(a,d)+' = '+F(d-a,d))}`}}
+ if(t===3){const d=pick([6,8,10,12]),a=R(1,d-3),b=R(1,d-1-a);const nm=pick([['יעל','תומר'],['נועה','איתי'],['מיכל','רון']]);const left=R(0,1);
+  if(left)return{q:`${nm[0]} אכלה ${F(a,d)} מהפיצה, ו${nm[1]} אכל ${F(b,d)} מהפיצה. איזה חלק מהפיצה <b>נשאר</b>?`,kind:'input',ans:[d-a-b,d],hint:`קודם חשבי כמה אכלו יחד. כל הפיצה = ${F(d,d)}.`,sol:`אכלו יחד ${F(a+b,d)}. כל הפיצה היא ${F(d,d)}, ולכן נשאר ${E(F(d,d)+MI+F(a+b,d)+' = '+F(d-a-b,d))}`};
+  return{q:`${nm[0]} אכלה ${F(a,d)} מהפיצה, ו${nm[1]} אכל ${F(b,d)} מהפיצה. איזה חלק מהפיצה אכלו <b>יחד</b>?`,kind:'input',ans:[a+b,d],hint:'"יחד" = חיבור.',sol:`${E(F(a,d)+' + '+F(b,d)+' = '+F(a+b,d))}`}}
+ const d=R(3,9),a=R(2,d-1),b=R(d-a+1,d-1);return{q:`פתרי (אפשר לכתוב שבר או מספר מעורב): ${E(F(a,d)+' + '+F(b,d)+' = ?')}`,kind:'input',ans:[a+b,d],hint:'מחברים את המונים. התוצאה יכולה להיות גדולה מ־1!',sol:`${a} + ${b} = ${a+b}, ולכן ${fracOrMixed(a+b,d)}`}}
+};
+
+LV.fracCompare={title:'השוואת שברים',emoji:'⚖️',
+explain:`${demoBox('compare')}<p>יש שלושה טריקים שעוזרים להשוות שברים:</p>
+<div class="ex-box"><b>1. אותו מכנה</b> – מי שהמונה שלו גדול יותר, גדול יותר.<br>${F(5,9)} גדול מ־${F(2,9)} (5 חתיכות זה יותר מ־2 חתיכות באותו גודל).</div>
+<div class="ex-box"><b>2. אותו מונה</b> – מי שהמכנה שלו <b>קטן</b> יותר, גדול יותר!<br>${F(1,3)} גדול מ־${F(1,8)}, כי כשמחלקים לפחות חלקים – כל חלק יותר גדול.</div>
+${bar(3,1,'#7b61ff')}${bar(8,1,'#a855f7')}
+<div class="ex-box"><b>3. השוואה ל־${F(1,2)} או ל־1</b> – ${F(5,8)} יותר מחצי (כי חצי מ־8 זה 4), ו־${F(2,6)} פחות מחצי. אז ${F(5,8)} גדול יותר.<br>שבר שהמונה שלו גדול מהמכנה (כמו ${F(7,5)}) – גדול מ־1!</div>
+<div class="tip">🔑 שברים יכולים להיות <b>שווים</b> גם אם הם נראים שונה: ${F(1,2)} = ${F(2,4)} = ${F(3,6)}</div>`,
+simple:`<p>דמייני שתי עוגות בדיוק באותו גודל 🎂🎂</p>
+<p>את העוגה הראשונה חותכים ל־<b>2</b> חתיכות, ואת השנייה ל־<b>10</b> חתיכות. באיזו עוגה כל חתיכה יותר גדולה? בראשונה! כי חילקנו לפחות אנשים.</p>
+${bar(2,1,'#7b61ff')}${bar(10,1,'#a855f7')}
+<p>לכן ${F(1,2)} גדול מ־${F(1,10)}, למרות ש־10 גדול מ־2.</p>
+<p>ואם החתיכות באותו גודל (אותו מכנה)? אז פשוט סופרים: 4 חתיכות זה יותר מ־3 חתיכות.</p>
+<div class="tip">💡 שאלי את עצמך: "האם החתיכות באותו גודל?" אם כן – סופרים. אם המונה זהה – מי שחתוך לפחות חלקים מנצח.</div>`,
+gen(){const t=R(0,4);let A,B,big,sol;const askBig=R(0,1)===1;
+ if(t===2){const d=R(2,5),n=R(1,d-1),m=R(2,4);A=[n,d];B=[n*m,d*m];const sw=R(0,1);if(sw)[A,B]=[B,A];
+  return{q:'איזה שבר גדול יותר?',kind:'choice',choices:[F(...A),F(...B),'הם שווים'],ans:2,hint:'נסי לכפול את המונה ואת המכנה של השבר הקטן באותו מספר.',sol:`${E(F(n,d)+' = '+F(n*m,d*m))} – כפלנו את המונה ואת המכנה ב־${m}. השברים <b>שווים</b>.`}}
+ if(t===0){const d=R(3,12);let a=R(1,d-1),b;do{b=R(1,d-1)}while(b===a);A=[a,d];B=[b,d];big=a>b?0:1;sol=`למכנה זהה (${d}) – משווים את המונים: ${Math.max(a,b)} גדול מ־${Math.min(a,b)}.`}
+ else if(t===1){const n=R(1,5);let d1=R(n+1,12),d2;do{d2=R(n+1,12)}while(d2===d1);A=[n,d1];B=[n,d2];big=d1<d2?0:1;sol=`המונה זהה (${n}). כשהמכנה קטן יותר – החלקים גדולים יותר. לכן ${F(n,Math.min(d1,d2))} גדול יותר.`}
+ else if(t===3){const q=R(2,8),p=R(q+1,q+6),s=R(3,9),r=R(1,s-1);A=[p,q];B=[r,s];big=0;sol=`${F(p,q)} גדול מ־1 (המונה גדול מהמכנה), ו־${F(r,s)} קטן מ־1.`}
+ else{let d1,n1,d2,n2;do{d1=R(4,10);n1=R(Math.floor(d1/2)+1,d1-1)}while(n1*2===d1);do{d2=R(4,10);n2=R(1,Math.ceil(d2/2)-1)}while(n2*2===d2||d2===d1);A=[n1,d1];B=[n2,d2];big=0;sol=`${F(n1,d1)} גדול מחצי (חצי מ־${d1} זה ${d1/2}), ו־${F(n2,d2)} קטן מחצי. לכן ${F(n1,d1)} גדול יותר.`}
+ if(R(0,1)){[A,B]=[B,A];big=1-big}
+ const ans=askBig?big:1-big;
+ return{q:askBig?'איזה שבר <b>גדול</b> יותר?':'איזה שבר <b>קטן</b> יותר?',kind:'choice',choices:[F(...A),F(...B),'הם שווים'],ans,hint:'בדקי: האם המכנים זהים? האם המונים זהים? אולי כדאי להשוות לחצי או ל־1?',sol}}
+};
+
+LV.fracOfQty={title:'שבר כחלק מכמות',emoji:'🍬',
+explain:`${demoBox('candies')}<p>כמה זה ${F(3,4)} מ־20?</p>
+<div class="ex-box"><b>שלב 1:</b> מחלקים במכנה (למטה) כדי למצוא חלק אחד: ${E('20 : 4 = 5')} ← זה ${F(1,4)}<br><b>שלב 2:</b> כופלים במונה (למעלה): ${E('5 × 3 = 15')} ← זה ${F(3,4)}</div>
+<p>התשובה: ${F(3,4)} מ־20 הם <b>15</b>.</p>
+<div class="tip">🔑 קודם <b>מחלקים במספר שלמטה</b>, אחר כך <b>כופלים במספר שלמעלה</b>.</div>
+<p><b>ובכיוון ההפוך:</b> אם ${F(1,3)} מהמספר הוא 6, אז המספר כולו הוא ${E('6 × 3 = 18')}.</p>`,
+simple:`${demoBox('candies')}<p>יש לך 12 סוכריות 🍬 ואת רוצה לתת ${F(2,3)} מהן לחברה.</p>
+<p><b>1.</b> המספר למטה הוא 3 – מחלקים את הסוכריות ל־3 ערימות שוות: 🍬🍬🍬🍬 | 🍬🍬🍬🍬 | 🍬🍬🍬🍬 – בכל ערימה 4.</p>
+<p><b>2.</b> המספר למעלה הוא 2 – לוקחים 2 ערימות: 4 + 4 = <b>8</b> סוכריות.</p>
+<div class="tip">💡 למטה = לכמה ערימות מחלקים. למעלה = כמה ערימות לוקחים.</div>`,
+gen(){const t=R(0,3);const d=R(2,8),n=R(1,d-1),u=R(2,10),Q=d*u;
+ const steps=`${E(Q+DV+d+' = '+u)} (זה ${F(1,d)})${n>1?`, ואז ${E(u+X+n+' = '+u*n)}`:''}`;
+ if(t===0)return{q:`כמה זה ${F(n,d)} מ־${Q}?`,kind:'input',ans:[n*u,1],hint:`קודם מחלקים את ${Q} ב־${d}.`,sol:`${steps}. התשובה: <b>${n*u}</b>`};
+ if(t===1){const tp=pick([[`בכיתה ${Q} תלמידים. ${F(n,d)} מהם בנות. כמה בנות בכיתה?`,'בנות'],[`לדני היו ${Q} ₪. הוא הוציא ${F(n,d)} מהכסף על ספר. כמה שקלים עלה הספר?`,'₪'],[`בשקית ${Q} סוכריות. ${F(n,d)} מהן אדומות. כמה סוכריות אדומות?`,'סוכריות'],[`משפחת כהן נסעה לטיול של ${Q} ק״מ. עד הצהריים עברו ${F(n,d)} מהדרך. כמה ק״מ עברו?`,'ק״מ']]);
+  return{q:tp[0],kind:'input',ans:[n*u,1],hint:`צריך למצוא ${F(n,d)} מ־${Q}. קודם מחלקים ב־${d}.`,sol:`${steps}. התשובה: <b>${n*u}</b> ${tp[1]}`}}
+ if(t===2){if(R(0,1))return{q:`${F(1,d)} ממספר הוא ${u}. מה המספר?`,kind:'input',ans:[Q,1],hint:`אם חלק אחד מתוך ${d} הוא ${u}, כמה זה כל ${d} החלקים?`,sol:`${F(1,d)} הוא ${u}, אז כל המספר (${d} חלקים) הוא ${E(u+X+d+' = '+Q)}`};
+  const n2=Math.max(2,n);return{q:`${F(n2,d)} ממספר הם ${n2*u}. מה המספר?`,kind:'input',ans:[Q,1],hint:`קודם מצאי כמה זה ${F(1,d)}: מחלקים ${n2*u} ב־${n2}.`,sol:`${E(n2*u+DV+n2+' = '+u)} – זה ${F(1,d)}. המספר כולו: ${E(u+X+d+' = '+Q)}`}}
+ return{q:`בספר ${Q} עמודים. מאיה קראה ${F(n,d)} מהספר. כמה עמודים <b>נשארו</b> לה לקרוא?`,kind:'input',ans:[Q-n*u,1],hint:'קודם חשבי כמה עמודים קראה, ואז החסירי מהסך הכול.',sol:`קראה: ${steps} עמודים. נשארו: ${E(Q+MI+n*u+' = '+(Q-n*u))}`}}
+};
+
+LV.fracMixed={title:'מספרים מעורבים ושברים גדולים מ־1',emoji:'🧁',
+explain:`${demoBox('boxes')}<p>שבר שהמונה שלו <b>גדול</b> מהמכנה, גדול מ־1. למשל ${F(7,3)}.</p>
+<p>אפשר לכתוב אותו כ<b>מספר מעורב</b> – שלמים ועוד שבר:</p>
+<div class="ex-box">${F(7,3)}: כמה פעמים 3 נכנס ב־7? <b>2</b> פעמים (2 × 3 = 6), ונשאר <b>1</b>.<br>לכן ${E(F(7,3)+' = ')}${M(2,1,3)}</div>
+<div class="ex-box">ובחזרה: ${M(2,1,3)} = ${E('2 × 3 + 1 = 7')} ← ${F(7,3)}<br>(כופלים את השלמים במכנה ומוסיפים את המונה. המכנה נשאר.)</div>
+<div class="tip">🔑 ${F(4,4)} = 1 &nbsp;&nbsp; ${F(8,4)} = 2 &nbsp;&nbsp; כשהמונה שווה למכנה – זה שלם אחד.</div>`,
+simple:`${demoBox('boxes')}<p>יש לך קאפקייקס 🧁 ובכל קופסה נכנסים <b>3</b>.</p>
+<p>יש לך <b>7</b> קאפקייקס (${F(7,3)}). כמה קופסות מלאות? 🧁🧁🧁 | 🧁🧁🧁 | 🧁 ← <b>2</b> קופסות מלאות, ועוד <b>1</b> מתוך 3 בקופסה השלישית.</p>
+<p>לכן ${F(7,3)} = ${M(2,1,3)}</p>
+<div class="tip">💡 המכנה = כמה נכנס בקופסה. השלמים = כמה קופסות מלאות. המונה החדש = כמה נשאר בחוץ.</div>`,
+gen(){const t=R(0,4);const d=R(2,9),w=R(1,4),r=R(1,d-1),num=w*d+r;
+ if(t===0){const m=mc(M(w,r,d),[M(w+1,r,d),d-r!==r?M(w,d-r,d):null,w>1?M(w-1,r,d):null,(w<d&&w!==r)?M(r,w,d):null,M(w+2,r,d)]);return{q:`כתבי את ${F(num,d)} כמספר מעורב:`,kind:'choice',...m,hint:`כמה פעמים ${d} נכנס ב־${num}? וכמה נשאר?`,sol:`${d} נכנס ב־${num} בדיוק ${w} פעמים (${E(w+X+d+' = '+w*d)}), ונשאר ${r}. לכן ${F(num,d)} = ${M(w,r,d)}`}}
+ if(t===1){const m=mc(F(num,d),[F(w+r,d),F(w*r+d,d),w*d-r>0?F(w*d-r,d):null,F(num+d,d)]);return{q:`כתבי את ${M(w,r,d)} כשבר:`,kind:'choice',...m,hint:'כופלים את השלמים במכנה ומוסיפים את המונה.',sol:`${E(w+X+d+' + '+r+' = '+num)}, המכנה נשאר ${d}: ${F(num,d)}`}}
+ if(t===2)return{q:`כמה שלמים <b>שלמים</b> יש ב־${F(num,d)}?`,kind:'input',ans:[w,1],hint:`כמה פעמים ${d} נכנס ב־${num}?`,sol:`${E(w+X+d+' = '+w*d)}, ונשאר ${r} (פחות מ־${d}). לכן יש <b>${w}</b> שלמים.`};
+ if(t===3){const k=R(0,2);const b=R(2,9);const a=k===0?R(1,b-1):k===1?b:R(b+1,b+8);return{q:`השבר ${F(a,b)} הוא:`,kind:'choice',choices:['קטן מ־1','שווה ל־1','גדול מ־1'],ans:k,hint:'השווי בין המונה (למעלה) למכנה (למטה).',sol:k===0?`המונה ${a} קטן מהמכנה ${b} – השבר <b>קטן מ־1</b>.`:k===1?`המונה שווה למכנה – זה בדיוק <b>שלם אחד</b>.`:`המונה ${a} גדול מהמכנה ${b} – השבר <b>גדול מ־1</b>.`}}
+ const W=R(2,5),D=R(2,8);return{q:`השלימי: ${E(W+' = '+F('?',D))}`,kind:'input',ans:[W*D,1],hint:`בכל שלם יש ${D} חלקים. כמה חלקים יש ב־${W} שלמים?`,sol:`בכל שלם ${D} חלקים, אז ב־${W} שלמים: ${E(W+X+D+' = '+W*D)}. כלומר ${E(W+' = '+F(W*D,D))}`}}
+};
+
+LV.vertical={title:'חיבור, חיסור וכפל במאונך',emoji:'🧮',
+explain:`${demoBox('vert')}<p>במאונך כותבים את המספרים אחד מתחת לשני, <b>ספרה מתחת לספרה</b> – אחדות מתחת לאחדות, עשרות מתחת לעשרות.</p>
+<p>תמיד מתחילים <b>מימין</b> (מהאחדות)!</p>
+<div class="ex-box"><b>חיבור:</b> אם יצא 10 או יותר – כותבים את האחדות ו<b>מעבירים 1</b> לעמודה הבאה.<br><b>חיסור:</b> אם הספרה למעלה קטנה מהספרה למטה – <b>פורטים</b> (לוקחים 1 מהעמודה שמשמאל, והוא הופך ל־10).<br><b>כפל בחד־ספרתי:</b> כופלים כל ספרה, ומוסיפים את מה שהעברנו.</div>
+<div class="vert"><div class="row"><span></span><span>347</span></div><div class="row"><span>×</span><span>6</span></div><div class="ln"></div><div class="row"><span></span><span>2082</span></div></div>
+<p>6 × 7 = 42 ← כותבים 2, מעבירים 4. &nbsp; 6 × 4 = 24, ועוד 4 = 28 ← כותבים 8, מעבירים 2. &nbsp; 6 × 3 = 18, ועוד 2 = 20.</p>
+<div class="tip">✅ טיפ בדיקה: בחיסור אפשר לבדוק עם חיבור: התשובה + המספר שהחסרנו = המספר הגדול.</div>`,
+simple:`<p>בואי נעשה את זה לאט, עמודה אחת בכל פעם 🐢</p>
+<p><b>1.</b> מסתכלים רק על הספרות הכי ימניות (אחדות). פותרים רק אותן.</p>
+<p><b>2.</b> אם יצא מספר של שתי ספרות (למשל 13) – כותבים למטה רק את ה־3, ואת ה־1 כותבים קטן מעל העמודה הבאה, כדי לא לשכוח.</p>
+<p><b>3.</b> עוברים עמודה אחת שמאלה, וחוזרים על זה.</p>
+<div class="tip">💡 בחיסור: אם למעלה יש 2 ולמטה 5 – אי אפשר! "לווים" מהשכן משמאל: ה־2 הופך ל־12, והשכן קטן ב־1. עכשיו 12 − 5 = 7.</div>`,
+gen(){const t=R(0,2);
+ if(t===0){const a=R(150,4999),b=R(150,4999),s=a+b;return{q:'פתרי במאונך:',vis:vert(a,b,'+'),kind:'input',inputType:'num',ans:[s,1],hint:'מתחילים מהאחדות (מימין). אל תשכחי להעביר 1 כשיוצא 10 או יותר.',sol:colAdd(a,b).join('<br>')+`<br>התשובה: <b>${s}</b>`}}
+ if(t===1){const a=R(1000,9999),b=R(100,a-100),s=a-b;return{q:'פתרי במאונך:',vis:vert(a,b,'−'),kind:'input',inputType:'num',ans:[s,1],hint:'מתחילים מימין. אם הספרה למעלה קטנה מהספרה למטה – פורטים מהעמודה שמשמאל.',sol:colSub(a,b).join('<br>')+`<br>התשובה: <b>${s}</b> &nbsp; (בדיקה: ${E(s+' + '+b+' = '+a)} ✓)`}}
+ const a=R(0,1)?R(23,99):R(102,2999),b=R(3,9),s=a*b;return{q:'פתרי במאונך:',vis:vert(a,b,'×'),kind:'input',inputType:'num',ans:[s,1],hint:`כופלים את ${b} בכל ספרה, מימין לשמאל, ומוסיפים את מה שהעברנו.`,sol:colMul(a,b).join('<br>')+`<br>התשובה: <b>${s}</b>`}}
+};
+
+LV.order={title:'סדר פעולות חשבון',emoji:'🚦',
+explain:`${demoBox('order')}<p>כשיש בתרגיל כמה פעולות, יש <b>סדר קבוע</b>:</p>
+<div class="ex-box" style="font-size:22px">1️⃣ <b>סוגריים</b> ( ) – תמיד קודם!<br>2️⃣ <b>כפל ×</b> ו<b>חילוק :</b><br>3️⃣ <b>חיבור +</b> ו<b>חיסור −</b></div>
+<p>דוגמה: ${E('5 + 3 × 4')} &nbsp; ← קודם כפל: 3 × 4 = 12, ואז 5 + 12 = <b>17</b> (ולא 32!)</p>
+<p>דוגמה: ${E('(5 + 3) × 4')} &nbsp; ← קודם סוגריים: 5 + 3 = 8, ואז 8 × 4 = <b>32</b></p>
+<div class="tip">🔑 כשיש רק חיבור וחיסור (או רק כפל וחילוק) – פותרים <b>לפי הסדר, משמאל לימין</b> כמו שקוראים את התרגיל: ${E('20 − 5 + 3')} = 15 + 3 = <b>18</b></div>`,
+simple:`<p>תחשבי על זה כמו רמזור 🚦 – יש סדר מי עובר קודם:</p>
+<p>🔴 <b>סוגריים</b> – הם ה"VIP", תמיד ראשונים.<br>🟡 <b>כפל וחילוק</b> – אחריהם.<br>🟢 <b>חיבור וחיסור</b> – אחרונים.</p>
+<p>שיטה: לפני שפותרים – <b>מקיפים בעיגול</b> את מה שעושים ראשון. פותרים רק אותו, ומעתיקים את כל השאר כמו שהוא. ואז שוב.</p>
+<div class="ex-box">${E('4 + 2 × 3')} ← מקיפים את ${E('2 × 3')} ← ${E('4 + 6')} ← <b>10</b></div>`,
+gen(){const T=[
+ ()=>{const a=R(5,40),b=R(2,9),c=R(2,9);return{e:`${a} + ${b}${X}${c}`,st:[`קודם כפל: ${E(b+X+c+' = '+b*c)}`,`אחר כך חיבור: ${E(a+' + '+b*c+' = '+(a+b*c))}`],v:a+b*c,trap:(a+b)*c}},
+ ()=>{const a=R(2,12),b=R(2,12),c=R(2,6);return{e:`(${a} + ${b})${X}${c}`,st:[`קודם סוגריים: ${E(a+' + '+b+' = '+(a+b))}`,`אחר כך כפל: ${E((a+b)+X+c+' = '+(a+b)*c)}`],v:(a+b)*c,trap:a+b*c}},
+ ()=>{const a=R(5,9),b=R(5,9),c=R(2,4),d=R(2,4);return{e:`${a}${X}${b}${MI}${c}${X}${d}`,st:[`כפל ראשון: ${E(a+X+b+' = '+a*b)}`,`כפל שני: ${E(c+X+d+' = '+c*d)}`,`חיסור: ${E(a*b+MI+c*d+' = '+(a*b-c*d))}`],v:a*b-c*d,trap:(a*b-c)*d}},
+ ()=>{const a=R(20,60),b=R(5,a-10),c=R(3,9);return{e:`${a}${MI}${b} + ${c}`,st:[`רק חיבור וחיסור – פותרים משמאל לימין: ${E(a+MI+b+' = '+(a-b))}`,`${E((a-b)+' + '+c+' = '+(a-b+c))}`],v:a-b+c,trap:a-(b+c)}},
+ ()=>{const b=R(2,9),k=R(2,9),a=b*k,c=R(2,6);return{e:`${a}${DV}${b}${X}${c}`,st:[`רק כפל וחילוק – משמאל לימין: ${E(a+DV+b+' = '+k)}`,`${E(k+X+c+' = '+k*c)}`],v:k*c}},
+ ()=>{const b=R(5,20),c=R(5,20),a=R(b+c+5,b+c+60);return{e:`${a}${MI}(${b} + ${c})`,st:[`קודם סוגריים: ${E(b+' + '+c+' = '+(b+c))}`,`${E(a+MI+(b+c)+' = '+(a-b-c))}`],v:a-b-c,trap:a-b+c}},
+ ()=>{const c=R(6,15),d=R(1,c-2),b=R(2,6),a=R(2,30);return{e:`${a} + ${b}${X}(${c}${MI}${d})`,st:[`סוגריים: ${E(c+MI+d+' = '+(c-d))}`,`כפל: ${E(b+X+(c-d)+' = '+b*(c-d))}`,`חיבור: ${E(a+' + '+b*(c-d)+' = '+(a+b*(c-d)))}`],v:a+b*(c-d),trap:(a+b)*(c-d)}},
+ ()=>{const a=R(2,9),b=R(2,9),d=R(2,9),k=R(2,9),c=d*k;return{e:`${a}${X}${b} + ${c}${DV}${d}`,st:[`כפל: ${E(a+X+b+' = '+a*b)}`,`חילוק: ${E(c+DV+d+' = '+k)}`,`חיבור: ${E(a*b+' + '+k+' = '+(a*b+k))}`],v:a*b+k}},
+ ()=>{const c=R(2,9),k=R(2,12),b=R(2,30),a=b+c*k;return{e:`(${a}${MI}${b})${DV}${c}`,st:[`סוגריים: ${E(a+MI+b+' = '+c*k)}`,`חילוק: ${E(c*k+DV+c+' = '+k)}`],v:k}}];
+ const t=pick(T)();const sol=t.st.join('<br>')+`<br>התשובה: <b>${t.v}</b><div class="tip" style="margin-bottom:0">סוגריים ← כפל וחילוק ← חיבור וחיסור</div>`;
+ if(t.trap!==undefined&&t.trap!==t.v&&t.trap>=0&&R(0,2)===0){const m=mc(String(t.v),[String(t.trap),String(t.v+pick([2,3,5,10])),String(Math.abs(t.v-pick([1,4,6])))]);return{q:`מה התוצאה? ${E(t.e)}`,kind:'choice',...m,hint:'בדקי מה עושים קודם לפי סדר הפעולות.',sol}}
+ return{q:`פתרי לפי סדר פעולות החשבון: ${E(t.e+' = ?')}`,kind:'input',inputType:'num',ans:[t.v,1],hint:'יש סוגריים? יש כפל או חילוק? מה עושים קודם?',sol}}
+};
+
+const DS=[
+ {t:'הפרי האהוב על תלמידי כיתה ה׳',cats:['תפוח','בננה','ענבים','אבטיח','תות'],step:2,max:7,how:c=>`כמה תלמידים בחרו ב${c}?`,more:(a,b)=>`בכמה תלמידים יותר בחרו ב${a} מאשר ב${b}?`,sum:(a,b)=>`כמה תלמידים בחרו ב${a} או ב${b} (ביחד)?`,top:'איזה פרי בחרו הכי הרבה תלמידים?',all:'כמה תלמידים השתתפו בסקר בסך הכול?'},
+ {t:'כרטיסים שנמכרו להצגה בכל יום',cats:['ראשון','שני','שלישי','רביעי','חמישי'],step:10,max:8,how:c=>`כמה כרטיסים נמכרו ביום ${c}?`,more:(a,b)=>`בכמה כרטיסים יותר נמכרו ביום ${a} מאשר ביום ${b}?`,sum:(a,b)=>`כמה כרטיסים נמכרו בימים ${a} ו${b} ביחד?`,top:'באיזה יום נמכרו הכי הרבה כרטיסים?',all:'כמה כרטיסים נמכרו בכל הימים ביחד?'},
+ {t:'ספרים שהושאלו מהספרייה בכל חודש',cats:['ספטמבר','אוקטובר','נובמבר','דצמבר'],step:5,max:8,how:c=>`כמה ספרים הושאלו בחודש ${c}?`,more:(a,b)=>`בכמה ספרים יותר הושאלו ב${a} מאשר ב${b}?`,sum:(a,b)=>`כמה ספרים הושאלו ב${a} וב${b} ביחד?`,top:'באיזה חודש הושאלו הכי הרבה ספרים?',all:'כמה ספרים הושאלו בכל החודשים ביחד?'},
+ {t:'נקודות שצברה כל קבוצה בתחרות',cats:['אדומים','כחולים','ירוקים','צהובים'],step:20,max:7,how:c=>`כמה נקודות צברה קבוצת ה${c}?`,more:(a,b)=>`בכמה נקודות יותר צברו ה${a} מאשר ה${b}?`,sum:(a,b)=>`כמה נקודות צברו ה${a} וה${b} ביחד?`,top:'איזו קבוצה צברה הכי הרבה נקודות?',all:'כמה נקודות צברו כל הקבוצות ביחד?'}
+];
+LV.words={title:'דיאגרמות ושאלות מילוליות',emoji:'📊',
+explain:`${demoBox('chart')}<p><b>דיאגרמת עמודות</b> מראה כמויות. כדי לקרוא עמודה – הולכים מהקצה העליון שלה <b>ישר שמאלה</b> אל ציר המספרים.</p>
+${barChart('ציורים שצייר כל ילד',['דני','רוני','גלי'],[6,10,4],2)}
+<p>רוני צייר 10, דני 6. רוני צייר <b>4 יותר</b> מדני (10 − 6 = 4).</p>
+<div class="tip">🔑 שימי לב לקפיצות בציר! לפעמים הציר קופץ ב־2, ב־5 או ב־10.</div>
+<p><b>שאלה מילולית – 4 צעדים:</b></p>
+<div class="ex-box">1. קוראים את השאלה <b>פעמיים</b>.<br>2. מסמנים את המספרים (הנתונים).<br>3. שואלים: <b>מה רוצים לדעת?</b> ואיזו פעולה מתאימה ("ביחד" = חיבור, "נשארו / בכמה יותר" = חיסור, "בכל אחד... כמה בסך הכול" = כפל, "חילקו שווה בשווה" = חילוק).<br>4. פותרים <b>שלב אחרי שלב</b> ובודקים שהתשובה הגיונית.</div>`,
+simple:`<p>בואי נפרק שאלה מילולית כמו בלשית 🕵️‍♀️</p>
+<p>"לנועה 20 מדבקות. היא קנתה 3 חבילות, ובכל חבילה 5 מדבקות. כמה יש לה עכשיו?"</p>
+<p>🔍 <b>מה יש לנועה בהתחלה?</b> 20.<br>🔍 <b>מה היא קיבלה?</b> 3 חבילות של 5 ← ${E('3 × 5 = 15')}.<br>🔍 <b>מה שואלים?</b> כמה יש עכשיו ← ${E('20 + 15 = 35')}.</p>
+<div class="tip">💡 בדיאגרמה: שימי סרגל (או את האצבע) על הקצה העליון של העמודה והזיזי אותו ישר לציר המספרים.</div>`,
+gen(){
+ if(R(0,1)){const D=pick(DS);let vals;do{vals=D.cats.map(()=>R(1,D.max)*D.step)}while(new Set(vals).size<vals.length);
+  const vis=barChart(D.t,D.cats,vals,D.step);const t=R(0,4);const i=R(0,D.cats.length-1);let j;do{j=R(0,D.cats.length-1)}while(j===i);
+  if(t===0)return{q:'התבונני בדיאגרמה: '+D.how(D.cats[i]),vis,kind:'input',inputType:'num',ans:[vals[i],1],hint:`עקבי מהקצה העליון של העמודה "${D.cats[i]}" ישר אל ציר המספרים. כל קו הוא ${D.step}.`,sol:`העמודה של "${D.cats[i]}" מגיעה ל־<b>${vals[i]}</b>.`};
+  if(t===1){const a=vals[i]>vals[j]?i:j,b=a===i?j:i;return{q:'התבונני בדיאגרמה: '+D.more(D.cats[a],D.cats[b]),vis,kind:'input',inputType:'num',ans:[vals[a]-vals[b],1],hint:'"בכמה יותר" = חיסור: הגדול פחות הקטן.',sol:`${D.cats[a]}: ${vals[a]}, ${D.cats[b]}: ${vals[b]}. ${E(vals[a]+MI+vals[b]+' = '+(vals[a]-vals[b]))}`}}
+  if(t===2)return{q:'התבונני בדיאגרמה: '+D.sum(D.cats[i],D.cats[j]),vis,kind:'input',inputType:'num',ans:[vals[i]+vals[j],1],hint:'"ביחד" = חיבור.',sol:`${E(vals[i]+' + '+vals[j]+' = '+(vals[i]+vals[j]))}`};
+  if(t===3){const mx=vals.indexOf(Math.max(...vals));return{q:'התבונני בדיאגרמה: '+D.top,vis,kind:'choice',choices:D.cats.slice(),ans:mx,hint:'חפשי את העמודה הכי גבוהה.',sol:`העמודה הגבוהה ביותר היא של <b>${D.cats[mx]}</b> (${vals[mx]}).`}}
+  const tot=vals.reduce((a,b)=>a+b,0);return{q:'התבונני בדיאגרמה: '+D.all,vis,kind:'input',inputType:'num',ans:[tot,1],hint:'קראי את כל העמודות וחברי אותן.',sol:`${E(vals.join(' + ')+' = '+tot)}`}}
+ const T=[
+  ()=>{const n=R(120,480),k=R(2,5),m=R(12,35);return{q:`לנועה היו ${n} מדבקות. היא קנתה עוד ${k} חבילות, ובכל חבילה ${m} מדבקות. כמה מדבקות יש לה עכשיו?`,v:n+k*m,st:[`${E(k+X+m+' = '+k*m)} מדבקות חדשות`,`${E(n+' + '+k*m+' = '+(n+k*m))}`]}},
+  ()=>{const p=R(15,60),k=R(2,4),tot=p*k,pay=tot<100?100:tot<200?200:500;return{q:`חולצה עולה ${p} ₪. אמא קנתה ${k} חולצות ושילמה בשטר של ${pay} ₪. כמה עודף קיבלה?`,v:pay-tot,st:[`מחיר כל החולצות: ${E(p+X+k+' = '+tot)}`,`עודף: ${E(pay+MI+tot+' = '+(pay-tot))}`]}},
+  ()=>{const days=R(3,6),per=R(15,30),pages=days*per+R(20,150);return{q:`בספר ${pages} עמודים. שירה קראה ${days} ימים, ובכל יום ${per} עמודים. כמה עמודים נשאר לה לקרוא?`,v:pages-days*per,st:[`קראה: ${E(days+X+per+' = '+days*per)}`,`נשארו: ${E(pages+MI+days*per+' = '+(pages-days*per))}`]}},
+  ()=>{const k=R(3,9),e=R(6,15),tot=k*e;return{q:`${tot} עוגיות חולקו שווה בשווה בין ${k} ילדים. כמה עוגיות קיבל כל ילד?`,v:e,st:[`"שווה בשווה" = חילוק: ${E(tot+DV+k+' = '+e)}`]}},
+  ()=>{const rows=R(6,15),seats=R(8,20),empty=R(5,30);return{q:`באולם ${rows} שורות, ובכל שורה ${seats} כיסאות. בהצגה נשארו ${empty} כיסאות ריקים. כמה כיסאות היו תפוסים?`,v:rows*seats-empty,st:[`כל הכיסאות: ${E(rows+X+seats+' = '+rows*seats)}`,`תפוסים: ${E(rows*seats+MI+empty+' = '+(rows*seats-empty))}`]}},
+  ()=>{const a=R(25,45),dn=R(5,a-8),up=R(3,20);return{q:`באוטובוס היו ${a} נוסעים. בתחנה ירדו ${dn} נוסעים ועלו ${up} נוסעים. כמה נוסעים יש עכשיו באוטובוס?`,v:a-dn+up,st:[`ירדו: ${E(a+MI+dn+' = '+(a-dn))}`,`עלו: ${E((a-dn)+' + '+up+' = '+(a-dn+up))}`]}},
+  ()=>{const w=R(15,40),k=R(4,9);return{q:`גיא חוסך ${w} ₪ בכל שבוע. כמה כסף יחסוך אחרי ${k} שבועות?`,v:w*k,st:[`${E(w+X+k+' = '+w*k)}`]}},
+  ()=>{const box=R(6,12),k=R(4,9),extra=R(1,box-1);return{q:`בכל קופסה ${box} עפרונות. למורה יש ${k} קופסות מלאות ועוד ${extra} עפרונות בודדים. כמה עפרונות יש למורה בסך הכול?`,v:box*k+extra,st:[`${E(box+X+k+' = '+box*k)}`,`${E(box*k+' + '+extra+' = '+(box*k+extra))}`]}}];
+ const t=pick(T)();return{q:t.q,kind:'input',inputType:'num',ans:[t.v,1],hint:'מה ידוע? מה שואלים? איזו פעולה מתאימה? אולי צריך שני שלבים.',sol:t.st.join('<br>')+`<br>התשובה: <b>${t.v}</b>`}}
+};
+
+const ANG=['חדה','ישרה','קהה','שטוחה'];
+LV.angles={title:'סוגי זוויות',emoji:'📐',
+explain:`${demoBox('angle')}<p>זווית נוצרת כששתי קרניים יוצאות מאותה נקודה (<b>קדקוד</b>). את גודל הזווית מודדים ב<b>מעלות</b> (°).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;text-align:center">
+<div>${angleSvg(50,10)}<b>חדה</b><br>פחות מ־90°</div><div>${angleSvg(90,0)}<b>ישרה</b><br>בדיוק 90°</div><div>${angleSvg(130,10)}<b>קהה</b><br>בין 90° ל־180°</div><div>${angleSvg(180,0)}<b>שטוחה</b><br>בדיוק 180°</div></div>
+<div class="tip">🔑 זווית ישרה מסמנים ב<b>ריבוע קטן</b>. אפשר לבדוק זווית ישרה עם פינה של דף!<br>חדה = "צרה" יותר מפינת דף. קהה = "פתוחה" יותר מפינת דף.</div>`,
+simple:`<p>קחי דף ותסתכלי על הפינה שלו 📄 – זו <b>זווית ישרה</b> (90°).</p>
+<p>✋ עכשיו הניחי את פינת הדף על הזווית:</p>
+<p>• הזווית <b>נכנסת</b> בתוך הפינה (צרה יותר)? ← <b>חדה</b> (כמו קצה של עיפרון ✏️)<br>• היא <b>בדיוק</b> כמו הפינה? ← <b>ישרה</b><br>• היא <b>יוצאת</b> מהפינה (פתוחה יותר)? ← <b>קהה</b> (כמו ספר פתוח למחצה)<br>• היא קו ישר אחד? ← <b>שטוחה</b> (כמו ספר פתוח לגמרי 📖)</p>`,
+gen(){const t=R(0,2);
+ if(t===0){const k=R(0,3);const deg=[R(25,70),90,R(110,160),180][k];return{q:'איזו זווית מצוירת?',vis:angleSvg(deg,k===3?R(0,20):R(0,60)),kind:'choice',choices:ANG,ans:k,hint:'השווי לפינה של דף (90°).',sol:`זו זווית <b>${ANG[k]}</b>${k===1?' – רואים את הריבוע הקטן.':k===0?' – היא צרה יותר מזווית ישרה.':k===2?' – היא פתוחה יותר מזווית ישרה, אבל היא לא קו ישר.':' – היא נראית כמו קו ישר.'}`}}
+ if(t===1){const k=R(0,3);const deg=[R(10,85),90,R(95,175),180][k];return{q:`זווית של ${E(deg+'°')} היא זווית:`,kind:'choice',choices:ANG,ans:k,hint:'חדה < 90°, ישרה = 90°, קהה בין 90° ל־180°, שטוחה = 180°.',sol:`${deg}° ${k===0?'קטן מ־90° ← <b>חדה</b>':k===1?'= 90° ← <b>ישרה</b>':k===2?'בין 90° ל־180° ← <b>קהה</b>':'= 180° ← <b>שטוחה</b>'}`}}
+ const F2=[
+  {q:'בשעה 3:00 המחוגים של השעון יוצרים זווית:',a:1,s:'בשעה 3:00 מחוג אחד על 12 והשני על 3 – רבע סיבוב – זווית <b>ישרה</b>.'},
+  {q:'בשעה 6:00 המחוגים של השעון יוצרים זווית:',a:3,s:'בשעה 6:00 המחוגים מצביעים לכיוונים הפוכים – קו ישר – זווית <b>שטוחה</b>.'},
+  {q:'בשעה 1:00 המחוגים של השעון יוצרים זווית:',a:0,s:'המחוגים קרובים זה לזה – זווית <b>חדה</b>.'},
+  {q:'בשעה 4:00 המחוגים של השעון יוצרים זווית:',a:2,s:'בין 12 ל־4 יש יותר מרבע סיבוב, אבל פחות מחצי – זווית <b>קהה</b>.'},
+  {q:'הזוויות של מלבן הן זוויות:',a:1,s:'לכל מלבן (וגם לריבוע) יש 4 זוויות <b>ישרות</b>.'},
+  {q:'זווית שגדולה מזווית ישרה וקטנה מזווית שטוחה היא:',a:2,s:'בין 90° ל־180° ← <b>קהה</b>.'}];
+ const f=pick(F2);return{q:f.q,kind:'choice',choices:ANG,ans:f.a,hint:'דמייני את הציור וחשבי על פינת דף.',sol:f.s}}
+};
+
+LV.lines={title:'מקבילות, מאונכות ואלכסונים',emoji:'🛤️',
+explain:`${demoBox('lines')}<p><b>ישרים מקבילים</b> – כמו פסי רכבת 🛤️: הם לעולם לא נפגשים, גם אם ממשיכים אותם עד אין סוף.</p>
+<p><b>ישרים מאונכים</b> – נפגשים ויוצרים <b>זווית ישרה</b> (90°), כמו הצורה +.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:center"><div>${linesSvg('par')}<b>מקבילים</b></div><div>${linesSvg('perp')}<b>מאונכים</b></div></div>
+<p><b>אלכסון</b> – קטע שמחבר שני קדקודים (פינות) שאינם שכנים. במלבן ABCD האלכסונים הם AC ו־BD:</p>
+${rectSvg(6,4,{labels:false,vertices:true,diag:true})}
+<div class="ex-box"><b>צלעות סמוכות</b> – נפגשות בקדקוד משותף (יש להן אות משותפת), למשל AB ו־BC.<br><b>צלעות נגדיות</b> – נמצאות זו מול זו, בלי קדקוד משותף, למשל AB ו־DC.</div>
+<div class="tip">🔑 במלבן: צלעות <b>נגדיות</b> מקבילות ושוות (AB ∥ DC, AD ∥ BC). צלעות <b>סמוכות</b> מאונכות (AB ⊥ BC).<br>למשולש אין אלכסונים, למרובע 2, למחומש 5.</div>`,
+simple:`<p>תסתכלי על דלת או חלון בחדר 🚪</p>
+<p>• הצד הימני והצד השמאלי של הדלת – <b>מקבילים</b>. הם הולכים באותו כיוון, באותו מרחק, ולא נפגשים.<br>• הצד העליון והצד הימני – נפגשים בפינה ישרה – <b>מאונכים</b>.</p>
+<p>• <b>אלכסון</b> – תמתחי חוט מפינה אחת של הדלת לפינה <b>הנגדית</b> (באלכסון, לא לפינה השכנה).</p>
+<div class="tip">💡 במלבן ABCD: האותיות הולכות מסביב. AB ו־DC הן צלעות "מול" זו לזו ← מקבילות. AB ו־BC חולקות את B ← מאונכות. AC מדלגת על אות ← אלכסון.</div>`,
+gen(){const t=R(0,5);
+ if(t===5){const S=['AB','BC','CD','DA'],opp={AB:'DC',BC:'AD',CD:'AB',DA:'BC'},adj={AB:['BC','AD'],BC:['AB','CD'],CD:['BC','AD'],DA:['AB','DC']};const s=pick(S);const askOpp=R(0,1);const vis=rectSvg(R(6,9),R(3,5),{labels:false,vertices:true});
+  if(askOpp){const m=mc(E(opp[s]),[E(adj[s][0]),E(adj[s][1]),E(pick(['AC','BD']))]);return{q:`במלבן ABCD, איזו צלע <b>נגדית</b> לצלע ${E(s)}?`,vis,kind:'choice',...m,hint:'צלע נגדית נמצאת מול הצלע, ואין להן קדקוד משותף.',sol:`${E(opp[s])} נמצאת מול ${E(s)} ואין להן קדקוד משותף – הן <b>נגדיות</b>. (במלבן צלעות נגדיות גם מקבילות ושוות באורכן.)`}}
+  const a=pick(adj[s]);const m=mc(E(a),[E(opp[s]),E('AC'),E('BD')]);return{q:`במלבן ABCD, איזו צלע <b>סמוכה</b> לצלע ${E(s)}?`,vis,kind:'choice',...m,hint:'צלעות סמוכות נפגשות בקדקוד משותף (יש להן אות משותפת).',sol:`${E(a)} ו־${E(s)} נפגשות בקדקוד משותף – הן <b>סמוכות</b>. (במלבן צלעות סמוכות גם מאונכות.)`}}
+ if(t===0){const k=R(0,2);const ty=['par','perp','none'][k];const C=['מקבילים','מאונכים','לא מקבילים ולא מאונכים'];return{q:'הישרים בציור הם:',vis:linesSvg(ty),kind:'choice',choices:C,ans:k,hint:'מקבילים – לא ייפגשו לעולם. מאונכים – נפגשים בזווית ישרה (כמו פינת דף).',sol:k===0?'הם באותו כיוון ולא ייפגשו לעולם – <b>מקבילים</b>.':k===1?'הם נפגשים בזווית ישרה – <b>מאונכים</b>.':'הם ייפגשו (או נפגשים), אבל לא בזווית ישרה – <b>לא מקבילים ולא מאונכים</b>.'}}
+ if(t===1){const S=['AB','BC','CD','DA'],par={AB:'DC',BC:'AD',CD:'AB',DA:'BC'},perp={AB:['BC','AD'],BC:['AB','CD'],CD:['BC','AD'],DA:['AB','DC']};const s=pick(S);const askPar=R(0,1);
+  const vis=rectSvg(R(6,9),R(3,5),{labels:false,vertices:true});const ex=x=>E(x);
+  if(askPar){const m=mc(ex(par[s]),[ex(perp[s][0]),ex(perp[s][1]),ex(pick(['AC','BD']))]);return{q:`במלבן ABCD, איזו צלע <b>מקבילה</b> לצלע ${ex(s)}?`,vis,kind:'choice',...m,hint:'חפשי את הצלע שנמצאת מולה.',sol:`הצלע שמול ${ex(s)} היא ${ex(par[s])} – הן מקבילות.`}}
+  const c=pick(perp[s]);const m=mc(ex(c),[ex(par[s]),ex('AC'),ex('BD')]);return{q:`במלבן ABCD, איזו צלע <b>מאונכת</b> לצלע ${ex(s)}?`,vis,kind:'choice',...m,hint:'צלע מאונכת נפגשת איתה בפינה (זווית ישרה).',sol:`${ex(c)} נפגשת עם ${ex(s)} בפינה של המלבן, בזווית ישרה – הן מאונכות.`}}
+ if(t===2){const n=pick([3,4,5,6]);const ans=n*(n-3)/2;const nm={3:'משולש',4:'מרובע',5:'מחומש',6:'משושה'}[n];return{q:`כמה אלכסונים אפשר לשרטט ב${nm} הזה?`,vis:polySvg(n,false),kind:'input',inputType:'num',ans:[ans,1],hint:'אלכסון מחבר שני קדקודים שאינם שכנים. נסי לדמיין את הקווים.',sol:`ב${nm} יש <b>${ans}</b> אלכסונים:${polySvg(n,true)}`}}
+ if(t===3){const m=mc(E(pick(['AC','BD'])),[E('AB'),E('BC'),E('CD'),E('DA')]);return{q:'איזה מהקטעים הוא <b>אלכסון</b> בריבוע ABCD?',vis:rectSvg(5,5,{labels:false,vertices:true}),kind:'choice',...m,hint:'אלכסון מחבר פינות שאינן שכנות.',sol:`AC ו־BD מחברים פינות נגדיות – הם האלכסונים. AB, BC, CD, DA הן צלעות.`}}
+ const TF=[['במלבן יש 2 זוגות של צלעות מקבילות.',1,'AB ∥ DC וגם AD ∥ BC – שני זוגות.'],['במלבן, כל שתי צלעות שכנות מאונכות זו לזו.',1,'כל הזוויות במלבן ישרות, לכן צלעות שכנות מאונכות.'],['בריבוע, האלכסונים מאונכים זה לזה.',1,'בריבוע האלכסונים נחתכים בזווית ישרה.'],['במלבן שאינו ריבוע, האלכסונים מאונכים זה לזה.',0,'רק בריבוע (ובמעוין) האלכסונים מאונכים. במלבן רגיל – לא.'],['לטרפז יש בדיוק זוג אחד של צלעות מקבילות.',1,'זו ההגדרה של טרפז.'],['למשולש יש 3 אלכסונים.',0,'בכל משולש כל הקדקודים שכנים, לכן אין לו אלכסונים בכלל (0).'],['שני ישרים מקבילים ייפגשו אם נמשיך אותם מספיק רחוק.',0,'ישרים מקבילים לעולם לא נפגשים.'],['ישרים מאונכים יוצרים ביניהם זווית ישרה.',1,'זו ההגדרה של ישרים מאונכים.'],['במלבן, שני האלכסונים שווים באורכם.',1,'במלבן (וגם בריבוע) האלכסונים שווים.'],['בכל מרובע יש 2 אלכסונים.',1,'בכל מרובע אפשר לחבר 2 זוגות של פינות נגדיות.'],['במלבן, צלעות נגדיות שוות באורכן.',1,'במלבן כל שתי צלעות נגדיות שוות ומקבילות.'],['לצלעות סמוכות אין קדקוד משותף.',0,'להפך! צלעות סמוכות נפגשות בקדקוד משותף. לצלעות נגדיות אין קדקוד משותף.'],['במלבן, צלעות סמוכות מקבילות זו לזו.',0,'במלבן צלעות סמוכות מאונכות. הצלעות הנגדיות הן המקבילות.']];
+ const f=pick(TF);return{q:`נכון או לא נכון? <br><b>${f[0]}</b>`,kind:'choice',choices:['נכון','לא נכון'],ans:f[1]?0:1,hint:'נסי לשרטט לעצמך את הצורה על דף.',sol:`<b>${f[1]?'נכון':'לא נכון'}</b>. ${f[2]}`}}
+};
+
+LV.area={title:'שטח והיקף של מלבן וריבוע',emoji:'🟪',
+explain:`${demoBox('area')}<p><b>היקף</b> = האורך של <b>הקו שמסביב</b> לצורה (כמו גדר מסביב לגינה). מחברים את כל הצלעות.</p>
+<p><b>שטח</b> = כמה מקום יש <b>בתוך</b> הצורה (כמו דשא בגינה). סופרים ריבועים.</p>
+${rectSvg(5,3,{grid:true})}
+<div class="ex-box"><b>מלבן 5 על 3 (ס״מ):</b><br>היקף = ${E('5 + 3 + 5 + 3 = 16')} ס״מ<br>שטח = ${E('5 × 3 = 15')} סמ״ר (15 ריבועים קטנים)</div>
+<div class="ex-box"><b>ריבוע עם צלע 4:</b> היקף = ${E('4 × 4 = 16')} &nbsp; שטח = ${E('4 × 4 = 16')}</div>
+<div class="tip">🔑 <b>היקף</b> = סכום הצלעות (ס״מ). <b>שטח</b> = אורך × רוחב (סמ״ר).<br>ובכיוון ההפוך: אם שטח המלבן 24 ואחת הצלעות 6 ← הצלע השנייה ${E('24 : 6 = 4')}.</div>`,
+simple:`${demoBox('area')}<p>דמייני שאת נמלה 🐜 שהולכת <b>מסביב</b> למלבן, לאורך כל הקצוות, עד שהיא חוזרת להתחלה. כמה היא הלכה? זה ה<b>היקף</b>.</p>
+<p>עכשיו דמייני שאת צובעת את <b>כל הפנים</b> של המלבן במדבקות ריבועיות. כמה מדבקות צריך? זה ה<b>שטח</b>.</p>
+${rectSvg(4,2,{grid:true})}
+<p>במלבן הזה: הנמלה הולכת ${E('4 + 2 + 4 + 2 = 12')}. מדבקות: 2 שורות של 4 ← ${E('2 × 4 = 8')}.</p>
+<div class="tip">💡 גדר, סרט, מסגרת, הליכה מסביב ← <b>היקף</b>. שטיח, צבע, דשא, אריחים ← <b>שטח</b>.</div>`,
+gen(){const t=R(0,5);let w=R(3,14),h=R(2,10);if(w===h)w++;
+ if(t===0)return{q:'מה ה<b>שטח</b> של המלבן? (המידות בס״מ, התשובה בסמ״ר)',vis:rectSvg(w,h),kind:'input',inputType:'num',ans:[w*h,1],hint:'שטח = אורך × רוחב.',sol:`${E(w+X+h+' = '+w*h)} סמ״ר`};
+ if(t===1)return{q:'מה ה<b>היקף</b> של המלבן? (המידות בס״מ)',vis:rectSvg(w,h),kind:'input',inputType:'num',ans:[2*(w+h),1],hint:'היקף = מחברים את כל 4 הצלעות.',sol:`${E(w+' + '+h+' + '+w+' + '+h+' = '+2*(w+h))} ס״מ`};
+ if(t===2){const s=R(2,12);const ar=R(0,1);return{q:`צלע של ריבוע היא ${s} ס״מ. מה ${ar?'<b>השטח</b> שלו (בסמ״ר)':'<b>ההיקף</b> שלו (בס״מ)'}?`,vis:rectSvg(s,s),kind:'input',inputType:'num',ans:[ar?s*s:4*s,1],hint:ar?'שטח ריבוע = צלע × צלע.':'לריבוע 4 צלעות שוות.',sol:ar?`${E(s+X+s+' = '+s*s)} סמ״ר`:`${E(s+X+'4 = '+4*s)} ס״מ`}}
+ if(t===3){const k=R(0,2);if(k===0){const s=R(3,12);return{q:`היקף של ריבוע הוא ${4*s} ס״מ. מה אורך הצלע שלו?`,kind:'input',inputType:'num',ans:[s,1],hint:'לריבוע 4 צלעות שוות. מחלקים את ההיקף ב־4.',sol:`${E(4*s+DV+'4 = '+s)} ס״מ`}}
+  if(k===1)return{q:`שטח של מלבן הוא ${w*h} סמ״ר. אורך צלע אחת הוא ${w} ס״מ. מה אורך הצלע השנייה?`,vis:rectSvg(w,h,{hl:'?'}),kind:'input',inputType:'num',ans:[h,1],hint:`איזה מספר כפול ${w} נותן ${w*h}?`,sol:`${E(w*h+DV+w+' = '+h)} ס״מ`};
+  return{q:`היקף של מלבן הוא ${2*(w+h)} ס״מ. אורך צלע אחת הוא ${w} ס״מ. מה אורך הצלע השנייה?`,vis:rectSvg(w,h,{hl:'?'}),kind:'input',inputType:'num',ans:[h,1],hint:`חצי מההיקף = אורך + רוחב.`,sol:`חצי היקף: ${E(2*(w+h)+DV+'2 = '+(w+h))}. הצלע השנייה: ${E((w+h)+MI+w+' = '+h)} ס״מ`}}
+ if(t===4){const fence=R(0,1);return{q:`לסבתא יש גינה מלבנית באורך ${w} מטר וברוחב ${h} מטר. ${fence?'כמה מטרים של <b>גדר</b> צריך כדי להקיף את כל הגינה?':'היא רוצה לשתול <b>דשא</b> על כל הגינה. כמה מ״ר דשא צריך?'}`,kind:'input',inputType:'num',ans:[fence?2*(w+h):w*h,1],hint:fence?'גדר מסביב ← היקף.':'דשא בפנים ← שטח.',sol:fence?`גדר מסביב = <b>היקף</b>: ${E(w+' + '+h+' + '+w+' + '+h+' = '+2*(w+h))} מטר`:`דשא בפנים = <b>שטח</b>: ${E(w+X+h+' = '+w*h)} מ״ר`}}
+ const SC=[['כמה סרט צריך כדי להדביק מסביב למסגרת של תמונה?',1],['כמה אריחים צריך כדי לרצף את רצפת החדר?',0],['כמה צבע צריך כדי לצבוע קיר?',0],['כמה מטר רץ דני כשהקיף את מגרש הכדורגל פעם אחת?',1],['כמה שטיח צריך כדי לכסות את כל הרצפה?',0],['כמה חוט צריך כדי לעשות גדר מסביב לערוגה?',1]];
+ const s=pick(SC);return{q:`כדי לענות על השאלה: "<b>${s[0]}</b>" – צריך לחשב:`,kind:'choice',choices:['שטח','היקף'],ans:s[1],hint:'מסביב ← היקף. בפנים, מכסים ← שטח.',sol:s[1]?'זה משהו <b>מסביב</b> לצורה ← <b>היקף</b>.':'זה משהו שמכסה את <b>הפנים</b> של הצורה ← <b>שטח</b>.'}}
+};
+
+LV.mix={title:'תרגול מעורב',emoji:'🎲',
+explain:`<p>כאן מתערבבים כל הנושאים שכבר עברת – בדיוק כמו במבחן! 🎲</p><div class="tip">💡 בכל שאלה בדקי קודם: <b>על איזה נושא היא?</b> ואז היזכרי מה למדנו עליו. אם את מסתבכת – לחצי על "הסבר" ותקבלי תזכורת לנושא של השאלה.</div>`,
+simple:'',
+gen(){const done=allLevels().filter(id=>lvl(id).passed);const pool=done.length?done:allLevels();const id=pick(pool);const q=LV[id].gen();q.from=id;return q}
+};
+
+
+/* ================= English dictation ================= */
+const ENGW=[
+ {en:'angry',he:['כועס','כועסת'],e:'😠',tip:'מסתיים ב־<b>y</b>: a-n-g-r-y'},
+ {en:'big',he:['גדול','גדולה'],e:'🐘',tip:'קצר וקל: b-i-g'},
+ {en:'clean',he:['נקי','נקייה','נקיה'],e:'🧼',tip:'באמצע <b>ea</b> (כמו ב־eat): c-l-e-a-n'},
+ {en:'dirty',he:['מלוכלך','מלוכלכת'],e:'🗑️',tip:'אחרי ה־d בא <b>i</b>, ובסוף <b>y</b>: d-i-r-t-y'},
+ {en:'happy',he:['שמח','שמחה'],e:'😄',tip:'<b>שתי p</b> באמצע: h-a-p-p-y'},
+ {en:'sad',he:['עצוב','עצובה'],e:'😢',tip:'שלוש אותיות: s-a-d'},
+ {en:'short',he:['נמוך','קצר','נמוכה','קצרה'],e:'🐧',tip:'מתחיל ב־<b>sh</b> (הצליל ש׳): s-h-o-r-t'},
+ {en:'tall',he:['גבוה','גבוהה'],e:'🦒',tip:'<b>שתי l</b> בסוף: t-a-l-l'},
+ {en:'tired',he:['עייף','עייפה','עיף'],e:'😴',tip:'t-i-r-e-d (כמו tire ועוד d)'},
+ {en:'small',he:['קטן','קטנה'],e:'🐜',tip:'<b>sm</b> ואחריו all עם <b>שתי l</b>: s-m-a-l-l'}];
+const OPP={big:'small',small:'big',clean:'dirty',dirty:'clean',happy:'sad',sad:'happy',short:'tall',tall:'short'};
+const ENG={id:'eng',name:'הכתבה באנגלית',icon:'🇬🇧',color:'#16b8a6',levels:['engMeet','engSpell','engHeb']};
+let enVoice=null;function pickVoice(){try{const v=speechSynthesis.getVoices();enVoice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Female|Ava|Allison/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(w,rate){if(!('speechSynthesis' in window))return toast('הדפדפן הזה לא יודע להקריא 🙁');try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate||.8;if(enVoice)u.voice=enVoice;speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=w=>`<button class="say" title="הקראה" onclick="speak('${w}')">🔊</button>`;
+const normEn=x=>String(x||'').toLowerCase().replace(/[^a-z]/g,'');
+const normHe=x=>String(x||'').replace(/[\u0591-\u05C7]/g,'').replace(/[^\u05D0-\u05EA]/g,'');
+const EN=w=>`<span class="ex" style="font-size:1.15em">${w}</span>`;
+function misspell(w){const out=new Set(),L=[...w];
+ for(let i=0;i<L.length-1;i++)if(L[i]!==L[i+1]){const a=L.slice();[a[i],a[i+1]]=[a[i+1],a[i]];out.add(a.join(''))}
+ for(let i=0;i<L.length;i++)out.add(w.slice(0,i)+w.slice(i+1));
+ for(let i=0;i<L.length;i++)if('aeiouy'.includes(L[i]))for(const v of 'aeiy')if(v!==L[i])out.add(w.slice(0,i)+v+w.slice(i+1));
+ for(let i=0;i<L.length;i++)if('lpt'.includes(L[i])&&L[i+1]!==L[i]&&L[i-1]!==L[i])out.add(w.slice(0,i+1)+L[i]+w.slice(i+1));
+ out.delete(w);return shuffle([...out].filter(x=>x.length>1))}
+const patt=w=>`<span class="ex" style="letter-spacing:5px">${w[0]}${' _'.repeat(w.length-1)}</span> (${w.length} אותיות)`;
+function diffHtml(typed,correct){typed=normEn(typed);let h='';for(let i=0;i<Math.max(typed.length,correct.length);i++){const t=typed[i],c=correct[i];h+=t===undefined?`<b class="badc">_</b>`:`<b class="${t===c?'okc':'badc'}">${t}</b>`}return `<span class="ex" style="letter-spacing:4px">${h}</span>`}
+const WTABLE=()=>`<div class="wcards">${ENGW.map(o=>`<div class="wcard"><div class="em">${o.e}</div><div class="en">${o.en}</div><div class="he">${o.he[0]}</div>${sayBtn(o.en)}</div>`).join('')}</div>`;
+const TIPS=`<div class="ex-box">${ENGW.map(o=>`${o.e} <b class="ex">${o.en}</b> – ${o.tip}`).join('<br>')}</div><div class="tip">💡 יש כאן <b>זוגות של הפכים</b>: big ↔ small, clean ↔ dirty, happy ↔ sad, tall ↔ short. כשלומדים זוג – זוכרים שתי מילים!</div>`;
+DEMOS.spell=(el,at)=>{const ws=['happy','tall','clean'];el.innerHTML=`<div class="spell"></div><div class="cap"></div>`;const box=el.querySelector('.spell');let t=300;
+ ws.forEach(w=>{const o=ENGW.find(x=>x.en===w);at(t,()=>{box.innerHTML=`<div class="em fade">${o.e}</div><div class="letters"></div>`;cap(el,o.he[0]);speak(w)});t+=1300;
+  [...w].forEach(ch=>{at(t,()=>{box.querySelector('.letters').insertAdjacentHTML('beforeend',`<span class="fade">${ch}</span>`);SFX.tick()});t+=480});
+  at(t,()=>{speak(w);SFX.star();cap(el,`<b class="ex">${w}</b> = ${o.he[0]}`)});t+=2000})};
+
+LV.engMeet={title:'מכירים את המילים',emoji:'👋',
+explain:`${demoBox('spell')}<p>אלה 10 המילים להכתבה. לחצי על 🔊 כדי לשמוע איך אומרים כל מילה. בהכתבה צריך לכתוב כל מילה <b>באנגלית</b> וגם <b>בעברית</b>.</p>${WTABLE()}<div class="tip">💡 כל המילים האלה מתארות איך מישהו <b>נראה</b> או <b>מרגיש</b>.</div>`,
+simple:`<p>בואי נלמד כל מילה בעזרת תמונה בראש 🧠:</p>${TIPS}`,
+gen(){const t=R(0,3);const o=pick(ENGW);const others=shuffle(ENGW.filter(x=>x!==o));
+ if(t===0){const m=mc(o.he[0],others.slice(0,3).map(x=>x.he[0]));return{q:`מה הפירוש של המילה ${EN(o.en)} ${sayBtn(o.en)}?`,say:o.en,kind:'choice',...m,hint:'הקשיבי שוב 🔊 ונסי לדמיין את המילה.',sol:`${o.e} ${EN(o.en)} = <b>${o.he[0]}</b>`}}
+ if(t===1){const m=mc(EN(o.en),others.slice(0,3).map(x=>EN(x.en)));return{q:`איך אומרים באנגלית <b>${o.he[0]}</b> ${o.e}?`,kind:'choice',...m,hint:'נסי לשמוע בראש את המילים מהרשימה.',sol:`${o.he[0]} ${o.e} = ${EN(o.en)} ${sayBtn(o.en)}`}}
+ if(t===2&&OPP[o.en]){const op=OPP[o.en];const m=mc(EN(op),shuffle(ENGW.filter(x=>x.en!==op&&x.en!==o.en)).slice(0,3).map(x=>EN(x.en)));return{q:`מה <b>ההפך</b> של ${EN(o.en)} (${o.he[0]})? ${sayBtn(o.en)}`,say:o.en,kind:'choice',...m,hint:'big ↔ small, clean ↔ dirty, happy ↔ sad, tall ↔ short',sol:`ההפך של ${EN(o.en)} (${o.he[0]}) הוא ${EN(op)} (${ENGW.find(x=>x.en===op).he[0]})`}}
+ const m=mc(EN(o.en),misspell(o.en).slice(0,3).map(EN));return{q:`איזו מילה <b>כתובה נכון</b>? ${o.e} ${o.he[0]} ${sayBtn(o.en)}`,say:o.en,kind:'choice',...m,hint:'הקשיבי לכל צליל במילה, ובדקי כל אות.',sol:`${EN(o.en)} – ${o.tip}`}}
+};
+LV.engSpell={title:'כותבים באנגלית',emoji:'✍️',
+explain:`${demoBox('spell')}<p>עכשיו כותבים! תשמעי מילה (ותראי מה היא אומרת בעברית) – וכתבי אותה <b>באנגלית</b>.</p>${TIPS}${WTABLE()}`,
+simple:`<p>טריק לכתיבה נכונה 🐢:</p><div class="ex-box">1. הקשיבי למילה 🔊 ואמרי אותה בקול לאט.<br>2. חלקי לצלילים: hap – py.<br>3. כתבי צליל אחרי צליל.<br>4. בדקי את ה"מלכודות": <b>שתי p</b> ב־happy, <b>שתי l</b> ב־tall וב־small, <b>ea</b> ב־clean, <b>sh</b> ב־short, <b>y</b> בסוף angry, dirty, happy.</div>`,
+gen(){const o=pick(ENGW);return{q:`🎧 הקשיבי וכתבי באנגלית: <b>${o.he[0]}</b> ${o.e} ${sayBtn(o.en)}`,say:o.en,kind:'text',lang:'en',accept:[o.en],hint:`המילה נראית כך: ${patt(o.en)}`,sol:`${EN(`<span style="letter-spacing:5px">${o.en}</span>`)} – ${o.tip}`}}
+};
+LV.engHeb={title:'מה זה בעברית?',emoji:'🔤',
+explain:`<p>בהכתבה צריך לכתוב גם את <b>הפירוש בעברית</b>. תראי ותשמעי מילה באנגלית – וכתבי מה היא אומרת בעברית.</p>${WTABLE()}<div class="tip">💡 אפשר לכתוב בזכר או בנקבה (שמח / שמחה). ל־short יש שני פירושים: <b>נמוך</b> או <b>קצר</b> – שניהם נכונים.</div>`,
+simple:`<p>תמונה בראש לכל מילה 🖼️:</p><div class="ex-box">😠 angry – פנים אדומות של כעס<br>🐘 big – פיל גדול<br>🧼 clean – סבון, הכול נקי<br>🗑️ dirty – פח זבל מלוכלך<br>😄 happy – חיוך גדול<br>😢 sad – דמעה עצובה<br>🐧 short – פינגווין נמוך<br>🦒 tall – ג׳ירפה גבוהה<br>😴 tired – עייפה, רוצה לישון<br>🐜 small – נמלה קטנה</div>`,
+gen(){const o=pick(ENGW);return{q:`מה הפירוש בעברית של ${EN(o.en)}? ${sayBtn(o.en)}`,say:o.en,kind:'text',lang:'he',accept:o.he,hint:`${o.e} רמז: מתחיל באות <b>${o.he[0][0]}</b>`,sol:`${o.e} ${EN(o.en)} = <b>${o.he.slice(0,o.en==='short'?2:1).join(' / ')}</b>`}}
+};
+
+/* ---------- full dictation (like in class) ---------- */
+let dict=null,dictTimers=[];
+function dictBtn(){return `<button class="node open" style="--c:#16b8a6" onclick="dictIntro()"><span class="em">📝</span><span class="t">הכתבה – כמו בכיתה</span><span class="st">${S.dicts&&S.dicts.length?'ציון אחרון: '+S.dicts[S.dicts.length-1].score:'10 מילים'}</span></button>`}
+function dictIntro(){const hist=(S.dicts||[]).slice(-5).reverse().map(d=>`<li>${d.date} – ציון <b>${d.score}</b></li>`).join('');
+ view(`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card"><div class="banner"><div class="owl">🦉</div><h1>📝 הכתבה באנגלית</h1></div>
+ <p>בדיוק כמו בכיתה: אני אקריא 10 מילים באנגלית, בסדר מעורבב. ליד כל מספר כתבי את המילה <b>באנגלית</b>, ולידה את <b>הפירוש בעברית</b>.</p>
+ <div class="tip">• לחצי על "▶️ הקראה" – אקריא מילה כל כמה שניות, והשורה שלה תודלק.<br>• פספסת? אפשר ללחוץ על 🔊 של כל שורה ולשמוע שוב.<br>• הבדיקה רק בסוף. כל מילה באנגלית = 5 נקודות, כל פירוש בעברית = 5 נקודות.</div>
+ ${hist?`<p><b>הכתבות קודמות:</b></p><ul>${hist}</ul>`:''}<div class="actions"><button class="btn big pink" onclick="dictStart()">מתחילים ✏️</button></div></div>`)}
+function dictStart(){dict={w:shuffle(ENGW.slice())};
+ let h=`<button class="back" onclick="home()">→ יציאה</button><div class="card"><h1>📝 הכתבה באנגלית</h1><div class="actions" style="margin:0 0 12px"><button class="btn teal" onclick="dictAuto()">▶️ הקראה</button></div>`;
+ dict.w.forEach((o,i)=>{h+=`<div class="drow" id="dr${i}"><span class="num">${i+1}</span><button class="say" onclick="speak('${o.en}')">🔊</button><input id="den${i}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English"><input id="dhe${i}" dir="rtl" autocomplete="off" placeholder="עברית"><span class="mk"></span></div>`});
+ h+=`<div class="actions" style="justify-content:center"><button class="btn big pink" onclick="dictSubmit()">סיימתי – לבדיקה ✅</button></div></div>`;view(h)}
+function dictAuto(){dictTimers.forEach(clearTimeout);dictTimers=[];dict.w.forEach((o,i)=>{dictTimers.push(setTimeout(()=>{document.querySelectorAll('.drow').forEach(r=>r.classList.remove('cur'));const r=document.getElementById('dr'+i);if(!r)return;r.classList.add('cur');r.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('den'+i).focus();speak(`Number ${i+1}. ${o.en}. ${o.en}.`,.75)},i*9000))})}
+function dictSubmit(){const empty=dict.w.filter((o,i)=>!document.getElementById('den'+i).value.trim()).length;if(empty&&!confirm(`יש ${empty} מילים בלי תשובה. לבדוק בכל זאת?`))return;
+ dictTimers.forEach(clearTimeout);let pts=0;const res=dict.w.map((o,i)=>{const en=document.getElementById('den'+i).value,he=document.getElementById('dhe'+i).value;const okE=normEn(en)===o.en,okH=o.he.some(x=>normHe(x)===normHe(he));pts+=(okE?5:0)+(okH?5:0);return{o,en,he,okE,okH}});
+ const date=new Date().toLocaleDateString('he-IL');S.dicts=S.dicts||[];S.dicts.push({date,score:pts});let nc=false;if(pts>=90&&(!S.certs.engDict||S.certs.engDict.score<pts)){S.certs.engDict={date,score:pts};nc=true}save();
+ const msg=pts===100?'מושלם! 100 בהכתבה! 🏆':pts>=90?'מצוין! כמעט מושלם 🌟':pts>=70?'יפה מאוד! כדאי לתרגל את המילים שסומנו 💪':'התחלה טובה! בואי נתרגל עוד קצת את המילים 💜';
+ let h=`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card result"><div class="owl">🦉</div><h1>הציון בהכתבה: ${pts}</h1><p style="font-size:21px">${msg}</p><div class="actions" style="justify-content:center">${nc?`<button class="btn" onclick="showCert('engDict',true)">✍️ לתעודה שלי</button>`:''}<button class="btn pink" onclick="dictStart()">הכתבה חדשה 📝</button><button class="btn ghost" onclick="openLevel('engSpell')">לתרגול כתיבה ✍️</button></div></div><div class="card" style="margin-top:16px">`;
+ res.forEach((r,i)=>{h+=`<div class="drow ${r.okE&&r.okH?'ok':'bad'}"><span class="num">${i+1}</span>${sayBtn(r.o.en)} <span>${r.o.e}</span>
+  <span>${r.okE?'✅':'❌'} ${r.okE?EN(r.o.en):`${r.en.trim()?diffHtml(r.en,r.o.en):'(ריק)'} ← נכון: ${EN(r.o.en)}`}</span>
+  <span>${r.okH?'✅':'❌'} ${r.okH?r.he:`${esc(r.he)||'(ריק)'} ← נכון: <b>${r.o.he[0]}</b>`}</span>${r.okE?'':`<div style="width:100%;font-size:16px;color:var(--muted)">💡 ${r.o.tip}</div>`}</div>`});
+ view(h+'</div>');if(pts>=90){confetti(40);SFX.fanfare()}else SFX.star()}
+
+/* ================= state ================= */
+function defaults(){return{name:'',levels:{},exams:[],sound:true,unlockAll:false,certs:{}}}
+let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem(STORE))||{})}catch(e){S=defaults()}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+const allLevels=()=>SECTIONS.flatMap(s=>s.levels);
+function lvl(id){return S.levels[id]||(S.levels[id]={best:0,stars:0,plays:0,first:0,total:0,reexplain:0,passed:false})}
+function secOf(id){return [...SECTIONS,ENG].find(s=>s.levels.includes(id))}
+function isUnlocked(id){if(S.unlockAll||ENG.levels.includes(id))return true;if(id==='mix')return allLevels().filter(x=>lvl(x).passed).length>=3;const s=secOf(id);const i=s.levels.indexOf(id);return i===0||lvl(s.levels[i-1]).passed}
+const examUnlocked=()=>S.unlockAll||allLevels().every(id=>lvl(id).passed);
+function daysLeft(){const t=new Date();t.setHours(0,0,0,0);return Math.round((EXAM_DATE-t)/864e5)}
+const app=()=>document.getElementById('app');
+let timerId=null;function clearTimer(){if(timerId){clearInterval(timerId);timerId=null}if(typeof dictTimers!=='undefined'){dictTimers.forEach(clearTimeout);dictTimers=[]}try{speechSynthesis.cancel()}catch(e){}}
+function view(html){clearTimer();closeModal();app().innerHTML=`<div class="pop">${html}</div>`;window.scrollTo(0,0);initDemos(app())}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function confetti(n=26){const em=['🎉','⭐','✨','🌟','💜','🎊'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='confetti';s.textContent=pick(em);s.style.left=R(0,100)+'vw';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+function toggleSound(){S.sound=!S.sound;save();home()}
+const PRAISE=['מעולה! 🌟','כל הכבוד! 🎉','וואו, את אלופה! 🏆','בדיוק! 💪','נהדר! ✨','איזה יופי! 🥳','מדויק! 🎯'];
+
+/* ================= screens ================= */
+function welcome(){view(`<div class="welcome card"><div class="owl">🦉</div><h1>ברוכה הבאה למסע המתמטיקה!</h1><p>אני הינשופה החכמה, ואני אעזור לך להתכונן למבחן במתמטיקה – שלב אחרי שלב, עם הסברים, משחקים ותעודות 🏅</p><p><b>איך קוראים לך?</b></p><input id="nm" maxlength="20" placeholder="השם שלך" onkeydown="if(event.key==='Enter')setName()"><button class="btn big pink" onclick="setName()">יוצאים לדרך! 🚀</button></div>`);setTimeout(()=>document.getElementById('nm')?.focus(),50)}
+function setName(){const v=document.getElementById('nm').value.trim();if(!v)return toast('כתבי את השם שלך 🙂');S.name=v;save();home()}
+
+const PLAN=[
+ {d:'2026-12-20',ids:['fracLine','engMeet'],t:'שברים על ישר המספרים + מכירים את מילות ההכתבה'},
+ {d:'2026-12-21',ids:['engSpell','engHeb','dict','fracOfQty'],t:'מחר הכתבה! כתיבה באנגלית ובעברית + הכתבה לדוגמה, ושבר כחלק מכמות'},
+ {d:'2026-12-22',ids:['dict','fracAdd','fracCompare'],t:'היום הכתבה – הכתבה אחת לחימום 💪 ואחר כך חיבור, חיסור והשלמה ל־1 + השוואת שברים'},
+ {d:'2026-12-23',ids:['fracMixed'],t:'מספרים מעורבים ושברים גדולים מ־1'},
+ {d:'2026-12-24',ids:['vertical','order'],t:'חשבון במאונך + סדר פעולות'},
+ {d:'2026-12-25',ids:['words'],t:'דיאגרמות ושאלות מילוליות'},
+ {d:'2026-12-26',ids:['angles','lines'],t:'זוויות + צלעות סמוכות, נגדיות, מקבילות ומאונכות'},
+ {d:'2026-12-27',ids:['area','mix'],t:'שטח והיקף + תרגול מעורב'},
+ {d:'2026-12-28',ids:['exam'],t:'מבחן לדוגמה ראשון + חזרה על הטעויות'},
+ {d:'2026-12-29',ids:['exam'],t:'מבחן לדוגמה שני'},
+ {d:'2026-12-30',ids:['mix'],t:'תרגול מעורב קצר – ולנוח! מחר מבחן 💪'}];
+function todayPlan(){const t=new Date(),k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;return PLAN.find(p=>p.d===k)}
+function planBtn(id){if(id==='dict')return `<button class="btn small teal" onclick="dictIntro()">📝 הכתבה באנגלית</button>`;if(id==='exam')return `<button class="btn small pink" onclick="${examUnlocked()?'examIntro()':"toast('קודם מסיימים את כל השלבים 🔒')"}">📝 מבחן לדוגמה</button>`;const L=LV[id];const done=id!=='mix'&&lvl(id).passed;return `<button class="btn small ${done?'ghost':''}" onclick="openLevel('${id}')">${L.emoji} ${L.title}${done?' ✓':''}</button>`}
+function home(){
+ if(!S.name)return welcome();
+ const d=daysLeft();const stars=allLevels().reduce((a,id)=>a+lvl(id).stars,0);const passed=allLevels().filter(id=>lvl(id).passed).length;
+ const msg=passed===0?`כאן מתחילים! בחרי נושא, קראי את ההסבר הקצר – ואז מתרגלים. אפשר להתחיל מכל אחד משלושת הנושאים.`:passed<11?`עברת כבר ${passed} שלבים מתוך 11! ${d>0?`כדאי לעשות 2–3 שלבים ביום, ואז יישאר זמן למבחנים לדוגמה.`:''}`:`סיימת את כל השלבים! 🏆 עכשיו הזמן לבחינות לדוגמה.`;
+ let h=`<header class="top"><div class="hello">שלום ${esc(S.name)}! 👋</div><div class="pill">⭐ ${stars} / 33</div>${(()=>{const dd=Math.round((new Date(2026,11,22)-new Date(new Date().setHours(0,0,0,0)))/864e5);return dd>=0?`<div class="pill" style="background:#ccfbf1">✍️ ${dd===0?'היום הכתבה באנגלית!':dd===1?'מחר הכתבה באנגלית':`הכתבה בעוד ${dd} ימים`}</div>`:''})()}<div class="pill count">${d>0?`📅 עוד ${d} ימים למבחן`:d===0?'📅 המבחן היום – בהצלחה!':'🎓 המבחן עבר'}</div><button class="icon" title="צליל" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</button></header>
+ <div class="banner"><div class="owl">🦉</div><div class="bubble">${msg}</div></div>
+ ${(()=>{const p=todayPlan();return p?`<div class="card" style="margin-bottom:18px;border-top:8px solid var(--yellow)"><h2 style="margin-top:0">🗓️ המשימה של היום: ${p.t}</h2><div class="actions" style="margin-top:6px">${p.ids.map(planBtn).join('')}</div></div>`:''})()}
+ <div class="secs">`;
+ [...SECTIONS,ENG].forEach(s=>{const all=s.levels.every(id=>lvl(id).passed);
+  h+=`<section class="card sec" style="--c:${s.color}"><h2>${s.icon} ${s.name}${all?`<button class="badge" onclick="showCert('${s.id}')">🏅 התעודה שלי</button>`:''}</h2><div class="path">`;
+  s.levels.forEach(id=>{const L=LV[id],st=lvl(id),un=isUnlocked(id);h+=`<button class="node ${st.passed?'done':un?'open':'locked'}" onclick="openLevel('${id}')"><span class="em">${un?L.emoji:'🔒'}</span><span class="t">${L.title}</span><span class="st">${'⭐'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</span></button>`});
+  h+=`${s===ENG?dictBtn():''}</div></section>`});
+ const mixU=isUnlocked('mix'),exU=examUnlocked();const lastEx=S.exams[S.exams.length-1];
+ h+=`</div><div class="extras">
+ <button class="card extra ${mixU?'':'locked'}" onclick="${mixU?"openLevel('mix')":"toast('נפתח אחרי שתעברי 3 שלבים 🔒')"}"><span class="em">${mixU?'🎲':'🔒'}</span><b>תרגול מעורב</b><small>כל הנושאים יחד</small></button>
+ <button class="card extra ${exU?'':'locked'}" onclick="${exU?'examIntro()':"toast('המבחנים לדוגמה נפתחים אחרי שעוברים את כל 11 השלבים 🔒')"}"><span class="em">${exU?'📝':'🔒'}</span><b>מבחנים לדוגמה</b><small>${lastEx?`ציון אחרון: ${lastEx.score}`:'כמו המבחן האמיתי'}</small></button>
+ <button class="card extra" onclick="certsScreen()"><span class="em">🏅</span><b>התעודות שלי</b><small>${Object.keys(S.certs).length} תעודות</small></button></div>
+ <div class="foot"><button onclick="parentScreen()">👨‍👩‍👧 אזור הורים</button></div>`;
+ view(h);
+}
+
+function openLevel(id){
+ if(!isUnlocked(id))return toast('קודם צריך לעבור את השלב הקודם 🔒');
+ const L=LV[id];
+ view(`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card explain"><div class="banner" style="margin:0"><div class="owl">🦉</div><h1>${L.emoji} ${L.title}</h1></div><div class="content">${L.explain}</div><div class="actions"><button class="btn big" onclick="begin('${id}')">הבנתי! בואי נתרגל 🚀</button>${L.simple?`<button class="btn ghost" onclick="showSimple('${id}')">אפשר הסבר יותר פשוט? 🤔</button>`:''}</div></div>`);
+}
+
+let run=null;
+function begin(id){run={id,i:0,pts:0,tries:0,streak:0,wrong:0,res:[],seen:new Set(),locked:false};lvl(id).plays++;save();nextQ(true)}
+function newQ(){const L=LV[run.id];let q,k,g=0;do{q=L.gen();k=q.q+(q.vis||'');g++}while(run.seen.has(k)&&g<8);run.seen.add(k);return q}
+function nextQ(first){if(!first)run.i++;if(run.i>=N_Q)return finish();run.q=newQ();run.tries=0;run.locked=false;renderQ()}
+function renderQ(){
+ const L=LV[run.id],q=run.q;
+ let dots='';for(let i=0;i<N_Q;i++)dots+=`<span class="dot ${run.res[i]||(i===run.i?'cur':'')}"></span>`;
+ const exId=q.from||run.id;
+ view(`<button class="back" onclick="if(confirm('לצאת מהשלב? ההתקדמות בשלב הזה לא תישמר.'))home()">→ יציאה</button>
+ <div style="text-align:center"><b>${L.emoji} ${L.title}</b>${q.from?` · <small>${LV[q.from].title}</small>`:''} · שאלה ${run.i+1} מתוך ${N_Q}</div><div class="progress">${dots}</div>
+ <div class="card" id="qc"><div class="qtext">${q.q}</div>${q.vis||''}${answerUI(q)}<div id="fb"></div></div>
+ <div class="tools"><button class="btn ghost small" onclick="showExplain('${exId}')">📖 תזכורת הסבר</button>${LV[exId].simple?`<button class="btn ghost small" onclick="showSimple('${exId}')">🤔 הסבר פשוט</button>`:''}</div>`);
+ wireInputs();if(q.say)setTimeout(()=>speak(q.say),450);
+}
+function answerUI(q){
+ if(q.kind==='choice')return `<div class="choices">${q.choices.map((c,i)=>`<button class="choice" id="c${i}" onclick="answer(${i})">${c}</button>`).join('')}</div>`;
+ const keys=['1','2','3','4','5','6','7','8','9','0'].map(k=>`<button onclick="kp('${k}')">${k}</button>`).join('');
+ if(q.kind==='text')return `<div class="inrow"><input id="ans" dir="${q.lang==='en'?'ltr':'rtl'}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.lang==='en'?'English':'בעברית'}" style="width:260px"><button class="btn teal" onclick="answer()">בדיקה ✔</button></div>`;
+ if(isNum(q))return `<div class="inrow"><input id="ans" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="התשובה" onfocus="curF=this" onkeydown="if(event.key==='Enter')answer()"><button class="btn teal" onclick="answer()">בדיקה ✔</button></div>
+ <div class="keypad">${keys}<button class="wide" onclick="kp('del')">⌫</button></div>`;
+ return `<div class="inrow" style="align-items:center">${fracIn('a')}<button class="btn teal" onclick="answer()">בדיקה ✔</button></div>
+ <div class="keypad">${keys}<button class="wide" onclick="kp('del')">⌫ מחיקה</button></div>
+ <div class="inhint">כתבי את <b>המונה</b> למעלה ואת <b>המכנה</b> למטה. במספר מעורב – את השלמים כותבים בתיבה שמשמאל. (לחצי על תיבה כדי לכתוב בה)</div>`;
+}
+function wireInputs(){const n=document.getElementById('an'),d=document.getElementById('ad'),w=document.getElementById('aw'),a=document.getElementById('ans');
+ curF=a||n;
+ [a,n,d,w].forEach(i=>{if(!i)return;i.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if(i===n&&d&&!d.value){d.focus();return}if(i===w&&n&&!n.value){n.focus();return}answer()})});
+ if(matchMedia('(pointer:fine)').matches&&curF)curF.focus();}
+function kp(k){if(!run||run.locked)return;SFX.click();let i=(curF&&curF.isConnected)?curF:(document.getElementById('ans')||document.getElementById('an'));if(!i)return;if(k==='del')i.value=i.value.slice(0,-1);else i.value+=k;if(i.id==='an'&&i.value.length>=2&&!document.getElementById('ad').value){}}
+function ansText(q){if(q.kind==='choice')return q.choices[q.ans];if(q.kind==='text')return q.lang==='en'?EN(q.accept[0]):q.accept[0];const[n,d]=q.ans;return d===1?E(n):fracOrMixed(n,d)}
+function answer(v){
+ if(!run||run.locked)return;const q=run.q;let ok;
+ if(q.kind==='text'){const v2=document.getElementById('ans').value;if(!v2.trim())return fb('try','✏️ כתבי תשובה 🙂');ok=q.lang==='en'?normEn(v2)===normEn(q.accept[0]):q.accept.some(a=>normHe(a)===normHe(v2));if(!ok&&q.lang==='en'&&run.tries===1)q.sol=`מה שכתבת: ${diffHtml(v2,q.accept[0])}<br>`+q.sol}
+ else if(q.kind==='choice'){ok=v===q.ans;const b=document.getElementById('c'+v);if(!ok&&b){b.classList.add('wrong');b.disabled=true}}
+ else{const raw=isNum(q)?document.getElementById('ans').value:readFrac('a');if(raw===null)return fb('try','✏️ צריך למלא גם את <b>המונה</b> וגם את <b>המכנה</b> 🙂');const val=parseAns(raw);if(!val)return fb('try','✏️ כתבי תשובה במספרים 🙂');ok=eqR(val,q.ans)}
+ const st=lvl(run.id);
+ if(ok){
+  const p=run.tries===0?1:.5;run.pts+=p;run.res[run.i]=p===1?'ok':'half';run.streak=0;run.locked=true;
+  if(run.tries===0)st.first++;st.total++;save();
+  if(q.kind==='choice')document.getElementById('c'+v).classList.add('right');
+  beep(true);anim('bounce');if(p===1&&Math.random()<.35)confetti(12);
+  fb('good',`<b>${pick(PRAISE)}</b>${run.tries?' הצלחת בניסיון השני – זה מה שחשוב! 💪':''}<div style="margin-top:6px;font-size:17px">${q.sol}</div><div class="next"><button class="btn" onclick="nextQ()">${run.i+1<N_Q?'לשאלה הבאה ←':'לסיום השלב 🏁'}</button></div>`);
+ }else if(run.tries===0){
+  run.tries=1;anim('shake');fb('try',`<b>לא בדיוק… נסי שוב! 💡</b><br>רמז: ${q.hint}`);
+  const i=document.getElementById('ans')||document.getElementById('an');if(i){i.select()}SFX.hint();
+ }else{
+  run.res[run.i]='bad';run.streak++;run.wrong++;run.locked=true;st.total++;save();beep(false);anim('shake');
+  if(q.kind==='choice')document.getElementById('c'+q.ans).classList.add('right');
+  fb('sol',`<b>לא נורא, טעויות הן חלק מהלמידה 💛</b><br>התשובה הנכונה: <b>${ansText(q)}</b><div style="margin-top:8px">${q.sol}</div><div class="next"><button class="btn" onclick="nextQ()">${run.i+1<N_Q?'לשאלה הבאה ←':'לסיום השלב 🏁'}</button></div>`);
+  if(run.streak>=2||run.wrong===3){run.streak=0;const id=q.from||run.id;if(LV[id].simple){st.reexplain++;save();setTimeout(()=>showSimple(id,true),900)}}
+ }
+}
+function anim(c){const el=document.getElementById('qc');if(!el)return;el.classList.remove('shake','bounce');void el.offsetWidth;el.classList.add(c)}
+function fb(cls,html){const el=document.getElementById('fb');el.innerHTML=`<div class="fb ${cls} pop">${html}</div>`;el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function modal(html){closeModal();const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div class="card pop">${html}</div>`;m.onclick=e=>{if(e.target===m)closeModal()};document.body.appendChild(m);initDemos(m)}
+function closeModal(){document.getElementById('modal')?.remove()}
+function showSimple(id,auto){const L=LV[id];modal(`<div class="banner"><div class="owl">🦉</div><div class="bubble">${auto?'נראה לי שזה קצת מבלבל – זה ממש בסדר! בואי ננסה להסביר בדרך אחרת 💛':'בטח! הנה הסבר פשוט יותר:'}</div></div><h2>${L.emoji} ${L.title}</h2><div class="explain"><div class="content">${L.simple}</div></div><div class="actions"><button class="btn big pink" onclick="closeModal()">הבנתי, ממשיכים 💪</button></div>`)}
+function showExplain(id){const L=LV[id];modal(`<h2>${L.emoji} ${L.title}</h2><div class="explain"><div class="content">${L.explain}</div></div><div class="actions"><button class="btn" onclick="closeModal()">סגירה</button>${L.simple?`<button class="btn ghost" onclick="showSimple('${id}')">הסבר פשוט יותר 🤔</button>`:''}</div>`)}
+
+function finish(){
+ const id=run.id,st=lvl(id),pts=run.pts;
+ const stars=pts>=7.5?3:pts>=6.5?2:pts>=5?1:0;const passed=stars>0;
+ const wasPassed=st.passed;st.stars=Math.max(st.stars,stars);st.best=Math.max(st.best,pts);if(passed)st.passed=true;save();
+ let newCert=null;
+ if(id!=='mix'){const s=secOf(id);if(s.levels.every(x=>lvl(x).passed)&&!S.certs[s.id]){S.certs[s.id]=new Date().toLocaleDateString('he-IL');newCert=s.id}
+  if(allLevels().every(x=>lvl(x).passed)&&!S.certs.all){S.certs.all=new Date().toLocaleDateString('he-IL');newCert=newCert||'all'}save()}
+ if(passed){for(let i=0;i<stars;i++)setTimeout(SFX.star,450+i*450);setTimeout(()=>{SFX.fanfare();confetti(stars*14)},450+stars*450)}
+ const msg=stars===3?'מושלם! את ממש שולטת בנושא! 🏆':stars===2?'עבודה מצוינת! עוד קצת תרגול ותגיעי ל־3 כוכבים ✨':stars===1?'עברת את השלב! 🎉 כדאי לתרגל עוד פעם כדי להתחזק.':'כמעט! 💛 בואי נקרא שוב את ההסבר וננסה עוד פעם – כל ניסיון מחזק את המוח.';
+ const s=id==='mix'?null:secOf(id);const ni=s?s.levels.indexOf(id)+1:0;const nextId=s&&ni<s.levels.length?s.levels[ni]:null;
+ view(`<div class="card result"><div class="owl">🦉</div><h1>${LV[id].emoji} ${LV[id].title}</h1><div class="stars">${[0,1,2].map(i=>`<span class="st" style="animation-delay:${.4+i*.45}s">${i<stars?'⭐':'☆'}</span>`).join('')}</div><div class="score">צברת <b>${pts}</b> נקודות מתוך ${N_Q}</div><p style="font-size:21px">${msg}</p>
+ <div class="actions" style="justify-content:center">${passed&&nextId?`<button class="btn big" onclick="openLevel('${nextId}')">לשלב הבא: ${LV[nextId].title} ←</button>`:''}<button class="btn ${passed?'ghost':'pink big'}" onclick="${passed?`begin('${id}')`:`openLevel('${id}')`}">${passed?'לשחק שוב 🔁':'קוראים שוב ומנסים 🔁'}</button><button class="btn ghost" onclick="home()">למפה 🗺️</button></div></div>`);
+ if(newCert)setTimeout(()=>showCert(newCert,true),900);
+}
+
+/* ================= certificates ================= */
+const CERTS={eng:{t:'כל שלבי המילים באנגלית',m:'🇬🇧'},engDict:{t:'מצטיינת בהכתבה באנגלית',m:'✍️'},frac:{t:'שברים פשוטים',m:'🍕'},nat:{t:'מספרים טבעיים',m:'🔢'},geo:{t:'גאומטריה',m:'📐'},all:{t:'אלופת מסע המתמטיקה – כל 11 השלבים',m:'🏆'},exam:{t:'מצטיינת במבחן לדוגמה',m:'🎓'}};
+function showCert(k,isNew){const c=CERTS[k];let date=S.certs[k];let extra='';if((k==='exam'||k==='engDict')&&date){extra=`<p style="font-size:22px">בציון <b>${date.score}</b></p>`;date=date.date}
+ if(!date)return;if(isNew)confetti(40);
+ modal(`<div id="printable" class="cert"><div class="cert-in"><div class="medal">${c.m}</div><h1>תעודת הצטיינות</h1><p style="font-size:20px">מוענקת בגאווה ל־</p><div class="cname">${esc(S.name)}</div><p style="font-size:22px">על השלמת <b>${c.t}</b><br>במסע המתמטיקה של כיתה ה׳</p>${extra}<div style="font-size:34px">⭐⭐⭐</div><div class="cfoot"><span>${date}</span><span>🦉 הינשופה החכמה</span></div></div></div><div class="actions noprint" style="justify-content:center"><button class="btn" onclick="window.print()">🖨️ הדפסה</button><button class="btn ghost" onclick="closeModal()">סגירה</button></div>`)}
+function certsScreen(){let h=`<button class="back" onclick="home()">→ חזרה למפה</button><h1>🏅 התעודות שלי</h1><div class="certs">`;
+ Object.keys(CERTS).forEach(k=>{const has=!!S.certs[k];h+=`<button class="card cbox ${has?'':'off'}" onclick="${has?`showCert('${k}')`:`toast('עוד לא… אבל את בדרך! 💪')`}"><div class="em">${CERTS[k].m}</div><b>${CERTS[k].t}</b><br><small>${has?'לחצי לצפייה':'🔒 עדיין לא הושגה'}</small></button>`});
+ view(h+'</div>')}
+
+/* ================= exam ================= */
+const EXAM_PLAN=['fracLine','fracAdd','fracAdd','fracCompare','fracOfQty','fracOfQty','fracMixed','vertical','vertical','order','order','words','words','angles','lines','lines','area','area'];
+let exam=null;
+function examIntro(){const hist=S.exams.slice(-5).reverse().map(e=>`<li>${e.date} – ציון <b>${e.score}</b></li>`).join('');
+ view(`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card"><div class="banner"><div class="owl">🦉</div><h1>📝 מבחן לדוגמה</h1></div>
+ <p>זה מבחן כמו המבחן האמיתי: <b>${EXAM_PLAN.length} שאלות</b> מכל הנושאים – שברים, מספרים טבעיים וגאומטריה.</p>
+ <div class="tip">• במבחן <b>אין רמזים</b> ואין בדיקה תוך כדי – רק בסוף.<br>• יש שעון, אבל אין לחץ. במבחן האמיתי יש בערך 45 דקות.<br>• מומלץ לפתור עם דף וטוש ליד, בדיוק כמו בכיתה ✏️<br>• בסוף תקבלי ציון, הסבר לכל טעות, והמלצה מה לחזק.<br>• כל מבחן חדש – שאלות חדשות!</div>
+ ${hist?`<p><b>מבחנים קודמים:</b></p><ul>${hist}</ul>`:''}<div class="actions"><button class="btn big pink" onclick="examStart()">מתחילים את המבחן ✏️</button></div></div>`)}
+function examStart(){exam={qs:EXAM_PLAN.map(id=>{const q=LV[id].gen();q.from=id;return q}),start:Date.now()};
+ let h=`<div class="timer"><span class="pill" id="timer">⏱️ 00:00</span></div><h1>📝 מבחן לדוגמה – מחצית א׳</h1>`;
+ exam.qs.forEach((q,i)=>{h+=`<div class="card exq" id="exq${i}"><span class="topic">${secOf(q.from).icon} ${LV[q.from].title}</span><span class="num">${i+1}</span><div class="qtext">${q.q}</div>${q.vis||''}`;
+  if(q.kind==='choice')h+=`<div>${q.choices.map((c,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> ${c}</label>`).join('')}</div>`;
+  else h+=isNum(q)?`<div>תשובה: <input class="exin" id="ex${i}" dir="ltr" autocomplete="off" inputmode="numeric"></div>`:`<div style="display:flex;align-items:center;gap:12px">תשובה: ${fracIn('x'+i+'_',true)}</div>`;
+  h+=`<div class="exres"></div></div>`});
+ h+=`<div class="actions" style="justify-content:center"><button class="btn big pink" onclick="examSubmit()">הגשת המבחן ✅</button></div>`;
+ view(h);timerId=setInterval(()=>{const s=Math.floor((Date.now()-exam.start)/1000);const el=document.getElementById('timer');if(el)el.textContent=`⏱️ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000)}
+function examSubmit(){
+ const ans=exam.qs.map((q,i)=>{if(q.kind==='choice'){const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:null}const v=isNum(q)?document.getElementById('ex'+i).value.trim():readFrac('x'+i+'_');return v===null?'?':(v||null)});
+ const empty=ans.filter(a=>a===null).length;if(empty&&!confirm(`יש ${empty} שאלות בלי תשובה. להגיש בכל זאת?`))return;
+ const mins=Math.round((Date.now()-exam.start)/60000);clearTimer();
+ const by={frac:[0,0],nat:[0,0],geo:[0,0]};
+ const results=exam.qs.map((q,i)=>{let ok=false,shown='—';const a=ans[i];if(a!==null){if(q.kind==='choice'){ok=a===q.ans;shown=q.choices[a]}else{const p=parseAns(a);ok=!!p&&eqR(p,q.ans);shown=a==='?'?'(שבר לא שלם)':rawHtml(a)}}const s=secOf(q.from).id;by[s][1]++;if(ok)by[s][0]++;return{ok,shown}});
+ const correct=results.filter(r=>r.ok).length;const score=Math.round(correct/exam.qs.length*100);
+ const date=new Date().toLocaleDateString('he-IL');
+ S.exams.push({date,score,mins,by});
+ let newCert=false;if(score>=85&&(!S.certs.exam||S.certs.exam.score<score)){S.certs.exam={date,score};newCert=true}save();
+ const msg=score>=95?'מדהים! את מוכנה למבחן! 🏆':score>=85?'מצוין! עוד קצת ליטוש ואת שם 🌟':score>=70?'יפה מאוד! יש כמה נושאים שכדאי לחזק 💪':'התחלה טובה! בואי נחזק את הנושאים שמסומנים למטה 💛';
+ const weak=SECTIONS.filter(s=>by[s.id][0]/by[s.id][1]<.75);
+ const wrongLv=[...new Set(exam.qs.filter((q,i)=>!results[i].ok).map(q=>q.from))];
+ let h=`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card result"><div class="owl">🦉</div><h1>הציון שלך: ${score}</h1><p style="font-size:21px">${msg}</p><p>ענית נכון על ${correct} מתוך ${exam.qs.length} שאלות · ${mins} דקות</p>`;
+ SECTIONS.forEach(s=>{const[c,t]=by[s.id];h+=`<div class="secbar"><span style="width:140px;text-align:right">${s.icon} ${s.name}</span><div class="tr"><div class="fill" style="width:${c/t*100}%;background:${s.color}"></div></div><b>${c}/${t}</b></div>`});
+ if(wrongLv.length)h+=`<div class="tip" style="text-align:right"><b>💡 כדאי לחזור על:</b><br>${wrongLv.map(id=>`<button class="btn small ghost" style="margin:4px" onclick="openLevel('${id}')">${LV[id].emoji} ${LV[id].title}</button>`).join('')}</div>`;
+ h+=`<div class="actions" style="justify-content:center">${newCert?`<button class="btn" onclick="showCert('exam',true)">🎓 לתעודה שלי</button>`:''}<button class="btn pink" onclick="examStart()">מבחן חדש 📝</button></div></div><h2 style="margin-top:22px">בדיקת המבחן</h2>`;
+ exam.qs.forEach((q,i)=>{const r=results[i];h+=`<div class="card exq ${r.ok?'ok':'bad'}"><span class="topic">${LV[q.from].title}</span><span class="num">${i+1}</span> <span class="mark">${r.ok?'✅':'❌'}</span><div class="qtext">${q.q}</div>${q.vis||''}<p>התשובה שלך: <b>${r.shown}</b>${r.ok?'':` · התשובה הנכונה: <b>${ansText(q)}</b>`}</p>${r.ok?'':`<details open><summary>איך פותרים?</summary>${q.sol}</details>`}</div>`});
+ view(h);if(score>=85){confetti(40);SFX.fanfare()}else SFX.star();
+}
+
+/* ================= parents ================= */
+function parentScreen(){
+ let rows='';[...allLevels(),...ENG.levels].forEach(id=>{const s=lvl(id);const acc=s.total?Math.round(s.first/s.total*100):null;rows+=`<tr><td>${LV[id].emoji} ${LV[id].title}</td><td>${'⭐'.repeat(s.stars)||'—'}</td><td>${s.plays}</td><td>${acc===null?'—':acc+'%'}</td><td>${s.reexplain||0}</td></tr>`});
+ const weak=allLevels().filter(id=>{const s=lvl(id);return s.total>=4&&(s.first/s.total<.7||s.reexplain>0)});
+ const ex=S.exams.map(e=>`<tr><td>${e.date}</td><td><b>${e.score}</b></td><td>${e.mins} דק׳</td><td>${SECTIONS.map(s=>`${s.icon} ${e.by[s.id][0]}/${e.by[s.id][1]}`).join(' &nbsp; ')}</td></tr>`).join('');
+ view(`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card"><h1>👨‍👩‍👧 אזור הורים</h1>
+ <p><b>איך זה עובד:</b> כל נושא מתחיל בהסבר קצר. בכל שלב 8 שאלות. תשובה נכונה בניסיון ראשון = נקודה, בניסיון שני = חצי נקודה (אחרי רמז). אם היא טועה פעמיים ברצף, או 3 פעמים בשלב – נפתח אוטומטית <b>הסבר פשוט יותר</b>. מ־5 נקודות עוברים שלב. אחרי כל 11 השלבים נפתחים מבחנים לדוגמה (18 שאלות, בלי רמזים, עם ציון ופירוט).</p>
+ <h2>התקדמות לפי שלב</h2><table><tr><th>שלב</th><th>כוכבים</th><th>משחקים</th><th>דיוק בניסיון ראשון</th><th>הסברים חוזרים</th></tr>${rows}</table>
+ ${weak.length?`<div class="tip"><b>נושאים לחיזוק:</b> ${weak.map(id=>LV[id].title).join(' · ')}</div>`:''}
+ <h2>תוכנית האימון עד המבחן</h2><table><tr><th>תאריך</th><th>מה עושים</th></tr>${PLAN.map(p=>`<tr><td>${p.d.slice(8)}/12</td><td>${p.t}</td></tr>`).join('')}</table>
+ <h2>הכתבות באנגלית</h2>${(S.dicts||[]).length?`<table><tr><th>תאריך</th><th>ציון</th></tr>${S.dicts.map(d=>`<tr><td>${d.date}</td><td><b>${d.score}</b></td></tr>`).join('')}</table>`:'<p>עדיין לא נעשו הכתבות.</p>'}
+ <h2>מבחנים לדוגמה</h2>${ex?`<table><tr><th>תאריך</th><th>ציון</th><th>זמן</th><th>לפי נושא</th></tr>${ex}</table>`:'<p>עדיין לא נעשו מבחנים.</p>'}
+ <h2>הגדרות</h2><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" ${S.unlockAll?'checked':''} onchange="S.unlockAll=this.checked;save()" style="width:22px;height:22px"> לפתוח את כל השלבים והמבחנים (בלי לחכות לסדר)</label>
+ <div class="actions"><button class="btn small ghost" onclick="const n=prompt('שם חדש:',S.name);if(n){S.name=n.trim();save();parentScreen()}">שינוי שם</button><button class="btn small ghost" style="color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset" onclick="if(confirm('למחוק את כל ההתקדמות, הכוכבים והתעודות? אי אפשר לבטל.')){S=defaults();save();home()}">איפוס כל ההתקדמות</button></div></div>`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('.btn,.node,.extra,.cbox,.back,.replay');if(b)SFX.click()},true);
+home();
+</script>
+</body>
+</html>
