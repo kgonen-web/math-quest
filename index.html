@@ -295,10 +295,15 @@ function initDemos(root){(root||document).querySelectorAll('.demo').forEach(play
 function cap(el,h){const c=el.querySelector('.cap');if(!c)return;c.innerHTML=h;c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade')}
 
 DEMOS.frog=(el,at)=>{const d=5,k=3,x0=45,st=(555-45)/d;
- el.innerHTML=numLine(1,d,[]).replace('</svg>',`<g class="frog" style="transform:translate(${x0}px,0px)"><text x="0" y="42" text-anchor="middle" font-size="34">🐸</text></g></svg>`)+`<div class="cap">הצפרדע מתחילה ב־0. בין 0 ל־1 יש 5 קפיצות שוות…</div>`;
+ el.innerHTML=numLine(1,d,[]).replace('</svg>',`<g class="frog" style="transform:translate(${x0}px,0px)"><text x="0" y="42" text-anchor="middle" font-size="34">🐸</text></g></svg>`)+`<div class="cap">🔍 צעד ראשון: לכמה חלקים שווים מחולק האחד (מ־0 עד 1)? בואי נספור…</div>`;
+ const svg=el.querySelector('svg'),NS='http://www.w3.org/2000/svg';
+ for(let i=1;i<=d;i++)at(700+i*650,()=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x0+(i-1)*st+3);r.setAttribute('y',55);r.setAttribute('width',st-6);r.setAttribute('height',14);r.setAttribute('rx',5);r.setAttribute('fill',i%2?'#d8b4fe':'#c4b5fd');r.setAttribute('opacity','.85');svg.insertBefore(r,svg.firstChild.nextSibling);
+  const t=document.createElementNS(NS,'text');t.setAttribute('x',x0+(i-.5)*st);t.setAttribute('y',95);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','22');t.setAttribute('font-weight','700');t.setAttribute('fill','#8a3bd6');t.textContent=i;svg.appendChild(t);SFX.tick();cap(el,`סופרים חלקים: ${[...Array(i)].map((_,j)=>j+1).join(', ')}…`)});
+ const T=700+(d+1)*650;
+ at(T,()=>{cap(el,`האחד מחולק ל־<b>5</b> חלקים שווים ← אלה <b>חמישיות</b>! כל קפיצה היא ${F(1,5)}, והמכנה הוא <b>5</b>`);SFX.star()});
  const g=el.querySelector('.frog');
- for(let i=1;i<=k;i++)at(900+i*1000,()=>{const a=x0+(i-1)*st,b=x0+i*st;g.animate([{transform:`translate(${a}px,0px)`},{transform:`translate(${(a+b)/2}px,-30px)`},{transform:`translate(${b}px,0px)`}],{duration:520,easing:'ease-in-out',fill:'forwards'});SFX.hop();cap(el,`קפיצה ${i} ← ${F(i,d)}`)});
- at(900+(k+1)*1000,()=>{cap(el,`3 קפיצות מתוך 5 ← הצפרדע נמצאת ב־<b>${F(3,5)}</b> 🎉`);SFX.star()})};
+ for(let i=1;i<=k;i++)at(T+1800+i*1000,()=>{const a=x0+(i-1)*st,b=x0+i*st;g.animate([{transform:`translate(${a}px,0px)`},{transform:`translate(${(a+b)/2}px,-30px)`},{transform:`translate(${b}px,0px)`}],{duration:520,easing:'ease-in-out',fill:'forwards'});SFX.hop();cap(el,`קפיצה ${i} ← ${F(i,d)}`)});
+ at(T+1800+(k+1)*1000,()=>{cap(el,`3 קפיצות מתוך 5 ← הצפרדע נמצאת ב־<b>${F(3,5)}</b> 🎉`);SFX.star()})};
 
 DEMOS.addBars=(el,at)=>{el.innerHTML=`<div class="dbar">${'<i></i>'.repeat(8)}</div><div class="cap">פיצה חתוכה ל־8 חלקים שווים 🍕</div>`;const c=el.querySelectorAll('.dbar i');
  [0,1].forEach((j,n)=>at(1000+n*500,()=>{c[j].className='a';SFX.pop()}));at(2100,()=>cap(el,`את אכלת ${F(2,8)}`));
@@ -384,6 +389,7 @@ const LV={};
 
 LV.fracLine={title:'שברים על ישר המספרים',emoji:'📏',
 explain:`${demoBox('frog')}<p>ישר המספרים הוא כמו סרגל ארוך. בין 0 ל־1 יש <b>שלם אחד</b>.</p>
+<div class="tip">🔍 <b>הצעד הראשון – תמיד!</b> לבדוק <b>לכמה חלקים שווים מחולק האחד</b> (רק מ־0 עד 1, לא עד סוף הישר).<br>אצל הצפרדע יש 5 חלקים, כלומר הישר מחולק ל<b>חמישיות</b>: כל קפיצה היא ${F(1,5)}. ואם היו 4 חלקים – רבעים, 8 חלקים – שמיניות.</div>
 <p>אם מחלקים את הקטע שבין 0 ל־1 ל־<b>4 חלקים שווים</b>, כל חלק הוא רבע: ${F(1,4)}</p>
 ${numLine(1,4,[{k:3,label:'?'}])}
 <p>החץ נמצא אחרי <b>3</b> חלקים, לכן הוא מסמן ${F(3,4)}.</p>
@@ -391,13 +397,13 @@ ${numLine(1,4,[{k:3,label:'?'}])}
 <p>אחרי ה־1 ממשיכים לספור באותו גודל קפיצה: ${F(5,4)} = ${M(1,1,4)} (שלם אחד ועוד רבע).</p>`,
 simple:`${demoBox('frog')}<p>בואי נדמיין צפרדע 🐸 שקופצת על ישר המספרים.</p>
 ${numLine(1,5,[{k:2,label:'🐸'}])}
-<p><b>שלב 1:</b> ספרי כמה קפיצות קטנות יש מ־0 עד 1. כאן יש <b>5</b>. זה המספר <b>למטה</b>.</p>
+<p><b>שלב 1:</b> לפני הכול – ספרי לכמה חלקים מחולק <b>האחד</b>: מ־0 עד 1 בלבד. כאן יש <b>5</b> חלקים, אז מדובר ב<b>חמישיות</b> (כל קפיצה = ${F(1,5)}). ה־5 הוא המספר <b>למטה</b>.</p>
 <p><b>שלב 2:</b> ספרי כמה קפיצות עשתה הצפרדע מ־0 עד המקום שלה. היא קפצה <b>2</b>. זה המספר <b>למעלה</b>.</p>
 <p>לכן היא נמצאת ב־${F(2,5)} 🎉</p>
 <div class="tip">💡 טיפ: סופרים <b>רווחים</b> (קפיצות), לא קווים!</div>`,
 gen(){const t=R(0,2);
- if(t===0){const d=R(3,10),k=R(1,d-1);return{q:'איזה שבר מסומן בחץ על ישר המספרים?',vis:numLine(1,d,[{k}]),kind:'input',ans:[k,d],hint:'ספרי לכמה חלקים שווים מחולק הקטע שבין 0 ל־1. זה המכנה (למטה).',sol:`הקטע בין 0 ל־1 מחולק ל־<b>${d}</b> חלקים שווים, והחץ נמצא אחרי <b>${k}</b> חלקים. לכן התשובה ${F(k,d)}`}}
- if(t===1){const d=R(2,6);let k=R(d+1,2*d-1);return{q:'איזה מספר מסומן בחץ? (אפשר לכתוב שבר או מספר מעורב)',vis:numLine(2,d,[{k}]),kind:'input',ans:[k,d],hint:'כל שלם מחולק לאותו מספר חלקים. החץ עבר כבר את ה־1!',sol:`כל שלם מחולק ל־${d} חלקים. מ־0 עד החץ יש ${k} חלקים: ${F(k,d)} = ${M(1,k-d,d)}`}}
+ if(t===0){const d=R(3,10),k=R(1,d-1);return{q:'איזה שבר מסומן בחץ על ישר המספרים?',vis:numLine(1,d,[{k}]),kind:'input',ans:[k,d],hint:'צעד ראשון: לכמה חלקים שווים מחולק האחד (מ־0 עד 1)? אם 5 – אלה חמישיות, אם 4 – רבעים. זה המכנה (למטה).',sol:`הקטע בין 0 ל־1 מחולק ל־<b>${d}</b> חלקים שווים, והחץ נמצא אחרי <b>${k}</b> חלקים. לכן התשובה ${F(k,d)}`}}
+ if(t===1){const d=R(2,6);let k=R(d+1,2*d-1);return{q:'איזה מספר מסומן בחץ? (אפשר לכתוב שבר או מספר מעורב)',vis:numLine(2,d,[{k}]),kind:'input',ans:[k,d],hint:'קודם בדקי לכמה חלקים מחולק האחד (מ־0 עד 1) – כל שלם מחולק לאותו מספר חלקים. החץ עבר כבר את ה־1!',sol:`כל שלם מחולק ל־${d} חלקים. מ־0 עד החץ יש ${k} חלקים: ${F(k,d)} = ${M(1,k-d,d)}`}}
  const d=R(4,8);const ks=shuffle([...Array(d-1).keys()].map(i=>i+1)).slice(0,3).sort((a,b)=>a-b);const L=['א','ב','ג'];const ti=R(0,2);
  return{q:`איזו אות מסמנת את השבר ${F(ks[ti],d)}?`,vis:numLine(1,d,ks.map((k,i)=>({k,label:L[i],color:['#a855f7','#ff8c42','#16b8a6'][i]}))),kind:'choice',choices:L,ans:ti,hint:`המכנה הוא ${d}, אז כל קפיצה היא ${F(1,d)}. ספרי ${ks[ti]} קפיצות מה־0.`,sol:`סופרים ${ks[ti]} קפיצות מה־0 ומגיעים לאות <b>${L[ti]}</b>.`}}
 };
