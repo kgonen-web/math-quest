@@ -721,7 +721,7 @@ function dictStart(){dict={w:shuffle(ENGW.slice())};
 function dictAuto(){dictTimers.forEach(clearTimeout);dictTimers=[];dict.w.forEach((o,i)=>{dictTimers.push(setTimeout(()=>{document.querySelectorAll('.drow').forEach(r=>r.classList.remove('cur'));const r=document.getElementById('dr'+i);if(!r)return;r.classList.add('cur');r.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('den'+i).focus();speak(`Number ${i+1}. ${o.en}. ${o.en}.`,.75)},i*9000))})}
 function dictSubmit(){const empty=dict.w.filter((o,i)=>!document.getElementById('den'+i).value.trim()).length;if(empty&&!confirm(`יש ${empty} מילים בלי תשובה. לבדוק בכל זאת?`))return;
  dictTimers.forEach(clearTimeout);let pts=0;const res=dict.w.map((o,i)=>{const en=document.getElementById('den'+i).value,he=document.getElementById('dhe'+i).value;const okE=normEn(en)===o.en,okH=o.he.some(x=>normHe(x)===normHe(he));pts+=(okE?5:0)+(okH?5:0);return{o,en,he,okE,okH}});
- const date=new Date().toLocaleDateString('he-IL');S.dicts=S.dicts||[];S.dicts.push({date,score:pts});let nc=false;if(pts>=90&&(!S.certs.engDict||S.certs.engDict.score<pts)){S.certs.engDict={date,score:pts};nc=true}save();
+ const date=new Date().toLocaleDateString('he-IL');S.dicts=S.dicts||[];S.dicts.push({date,score:pts,at:Date.now()});{const bad=res.filter(r=>!r.okE||!r.okH).map(r=>r.o.en);logEv({t:'הכתבה',title:'הכתבה באנגלית',score:pts,info:bad.length?'לחזור על: '+bad.join(', '):'הכול נכון!'})}let nc=false;if(pts>=90&&(!S.certs.engDict||S.certs.engDict.score<pts)){S.certs.engDict={date,score:pts};nc=true}save();
  const msg=pts===100?'מושלם! 100 בהכתבה! 🏆':pts>=90?'מצוין! כמעט מושלם 🌟':pts>=70?'יפה מאוד! כדאי לתרגל את המילים שסומנו 💪':'התחלה טובה! בואי נתרגל עוד קצת את המילים 💜';
  let h=`<button class="back" onclick="home()">→ חזרה למפה</button><div class="card result"><div class="owl">🦉</div><h1>הציון בהכתבה: ${pts}</h1><p style="font-size:21px">${msg}</p><div class="actions" style="justify-content:center">${nc?`<button class="btn" onclick="showCert('engDict',true)">✍️ לתעודה שלי</button>`:''}<button class="btn pink" onclick="dictStart()">הכתבה חדשה 📝</button><button class="btn ghost" onclick="openLevel('engSpell')">לתרגול כתיבה ✍️</button></div></div><div class="card" style="margin-top:16px">`;
  res.forEach((r,i)=>{h+=`<div class="drow ${r.okE&&r.okH?'ok':'bad'}"><span class="num">${i+1}</span>${sayBtn(r.o.en)} <span>${r.o.e}</span>
@@ -732,7 +732,30 @@ function dictSubmit(){const empty=dict.w.filter((o,i)=>!document.getElementById(
 /* ================= state ================= */
 function defaults(){return{name:'',levels:{},exams:[],sound:true,unlockAll:false,certs:{}}}
 let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem(STORE))||{})}catch(e){S=defaults()}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function save(){S.ts=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}push()}
+/* ---------- סנכרון ענן (גוגל) + יומן פעילות להורים ---------- */
+const SYNC='https://script.google.com/macros/s/AKfycbwVaXrrxoisDHVO9Vb-gXkP0WYdxaVTt351Kjpf-ba4xG_ZEldmraOQE8JS_HwO3ihqrA/exec';
+(()=>{const k=new URLSearchParams(location.search).get('k');if(k){localStorage.setItem('mq_key',k);history.replaceState(null,'',location.pathname)}})();
+const SKEY=()=>localStorage.getItem('mq_key');
+let outbox=[];try{outbox=JSON.parse(localStorage.getItem('mq_outbox'))||[]}catch(e){}
+let syncState=SKEY()?'…':'off';
+function logEv(ev){ev.at=Date.now();outbox.push(ev);try{localStorage.setItem('mq_outbox',JSON.stringify(outbox))}catch(e){}}
+function devName(){let d=localStorage.getItem('mq_dev');if(!d){d=(/Mac/.test(navigator.userAgent)?'Mac':/iPhone|iPad/.test(navigator.userAgent)?'iOS':/Android/.test(navigator.userAgent)?'Android':'PC')+'-'+Math.random().toString(36).slice(2,6);localStorage.setItem('mq_dev',d)}return d}
+let pushT,pulled=false;function push(){if(!SKEY()||!pulled)return;clearTimeout(pushT);pushT=setTimeout(doPush,1200)}
+async function doPush(){if(!SKEY())return;const evs=outbox.slice();try{const r=await fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:SKEY(),state:S,events:evs,sum:summary(),dev:devName()})});const j=await r.json();if(j.ok){outbox=outbox.slice(evs.length);localStorage.setItem('mq_outbox',JSON.stringify(outbox));setSync('ok')}else setSync('err')}catch(e){setSync('err')}}
+function setSync(v){syncState=v;const el=document.getElementById('syncpill');if(el)el.outerHTML=syncPill()}
+function syncPill(){if(!SKEY())return'';const m={ok:['☁️ נשמר בענן','#e0f2fe'],err:['⚠️ אין חיבור – נשמר במחשב','#fff3cd'],'…':['☁️ מתחבר…','#eee']}[syncState]||['☁️','#eee'];return`<div id="syncpill" class="pill" style="background:${m[1]}">${m[0]}</div>`}
+function mergeState(a,b){if(!b)return a;if((b.resetAt||0)>(a.resetAt||0))return Object.assign(defaults(),b);if((a.resetAt||0)>(b.resetAt||0))return a;
+ const m=Object.assign(defaults(),b,a);m.name=a.name||b.name;m.levels={};
+ new Set([...Object.keys(a.levels||{}),...Object.keys(b.levels||{})]).forEach(id=>{const x=(a.levels||{})[id]||{},y=(b.levels||{})[id]||{},o={};new Set([...Object.keys(x),...Object.keys(y)]).forEach(f=>{const vx=x[f],vy=y[f];o[f]=(typeof vx==='boolean'||typeof vy==='boolean')?!!(vx||vy):Math.max(+vx||0,+vy||0)});m.levels[id]=o});
+ const uni=(p,q)=>{const mp=new Map();[...(p||[]),...(q||[])].forEach(e=>mp.set(JSON.stringify(e),e));return[...mp.values()].sort((u,v)=>(u.at||0)-(v.at||0))};
+ m.exams=uni(b.exams,a.exams);m.dicts=uni(b.dicts,a.dicts);m.certs=Object.assign({},b.certs,a.certs);m.unlockAll=!!(a.unlockAll||b.unlockAll);return m}
+async function pull(){if(!SKEY()){pulled=true;return}try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);const r=await fetch(SYNC+'?k='+encodeURIComponent(SKEY()),{signal:ctl.signal});const j=await r.json();if(j.ok){S=mergeState(S,j.state);try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}setSync('ok')}else setSync('err')}catch(e){setSync('err')}pulled=true;doPush()}
+function summary(){const ids=allLevels(),L=x=>LV[x].title,P=x=>S.levels[x]&&S.levels[x].plays>0;const t=new Date(Date.now()+864e5),k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,pl=PLAN.find(x=>x.d===k);
+ const le=S.exams[S.exams.length-1],ld=(S.dicts||[])[(S.dicts||[]).length-1];
+ return{stars:ids.reduce((a,x)=>a+lvl(x).stars,0),of:ids.length*3,passed:ids.filter(x=>lvl(x).passed).length,total:ids.length,
+  weak:[...ids,...ENG.levels].filter(x=>P(x)&&S.levels[x].stars<2).map(L),todo:ids.filter(x=>!P(x)).map(L),
+  lastExam:le?`${le.score} (${le.date})`:'',lastDict:ld?`${ld.score} (${ld.date})`:'',certs:Object.keys(S.certs).map(c=>CERTS[c]?CERTS[c].t:c),plan:pl?pl.t:''}}
 const allLevels=()=>SECTIONS.flatMap(s=>s.levels);
 function lvl(id){return S.levels[id]||(S.levels[id]={best:0,stars:0,plays:0,first:0,total:0,reexplain:0,passed:false})}
 function secOf(id){return [...SECTIONS,ENG].find(s=>s.levels.includes(id))}
@@ -769,7 +792,7 @@ function home(){
  if(!S.name)return welcome();
  const d=daysLeft();const stars=allLevels().reduce((a,id)=>a+lvl(id).stars,0);const passed=allLevels().filter(id=>lvl(id).passed).length;
  const msg=passed===0?`כאן מתחילים! בחרי נושא, קראי את ההסבר הקצר – ואז מתרגלים. אפשר להתחיל מכל אחד משלושת הנושאים.`:passed<11?`עברת כבר ${passed} שלבים מתוך 11! ${d>0?`כדאי לעשות 2–3 שלבים ביום, ואז יישאר זמן למבחנים לדוגמה.`:''}`:`סיימת את כל השלבים! 🏆 עכשיו הזמן לבחינות לדוגמה.`;
- let h=`<header class="top"><div class="hello">שלום ${esc(S.name)}! 👋</div><div class="pill">⭐ ${stars} / 33</div>${(()=>{const dd=Math.round((new Date(2026,11,22)-new Date(new Date().setHours(0,0,0,0)))/864e5);return dd>=0?`<div class="pill" style="background:#ccfbf1">✍️ ${dd===0?'היום הכתבה באנגלית!':dd===1?'מחר הכתבה באנגלית':`הכתבה בעוד ${dd} ימים`}</div>`:''})()}<div class="pill count">${d>0?`📅 עוד ${d} ימים למבחן`:d===0?'📅 המבחן היום – בהצלחה!':'🎓 המבחן עבר'}</div><button class="icon" title="צליל" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</button></header>
+ let h=`<header class="top"><div class="hello">שלום ${esc(S.name)}! 👋</div>${syncPill()}<div class="pill">⭐ ${stars} / 33</div>${(()=>{const dd=Math.round((new Date(2026,11,22)-new Date(new Date().setHours(0,0,0,0)))/864e5);return dd>=0?`<div class="pill" style="background:#ccfbf1">✍️ ${dd===0?'היום הכתבה באנגלית!':dd===1?'מחר הכתבה באנגלית':`הכתבה בעוד ${dd} ימים`}</div>`:''})()}<div class="pill count">${d>0?`📅 עוד ${d} ימים למבחן`:d===0?'📅 המבחן היום – בהצלחה!':'🎓 המבחן עבר'}</div><button class="icon" title="צליל" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</button></header>
  <div class="banner"><div class="owl">🦉</div><div class="bubble">${msg}</div></div>
  ${(()=>{const p=todayPlan();return p?`<div class="card" style="margin-bottom:18px;border-top:8px solid var(--yellow)"><h2 style="margin-top:0">🗓️ המשימה של היום: ${p.t}</h2><div class="actions" style="margin-top:6px">${p.ids.map(planBtn).join('')}</div></div>`:''})()}
  <div class="secs">`;
@@ -854,7 +877,7 @@ function showExplain(id){const L=LV[id];modal(`<h2>${L.emoji} ${L.title}</h2><di
 function finish(){
  const id=run.id,st=lvl(id),pts=run.pts;
  const stars=pts>=7.5?3:pts>=6.5?2:pts>=5?1:0;const passed=stars>0;
- const wasPassed=st.passed;st.stars=Math.max(st.stars,stars);st.best=Math.max(st.best,pts);if(passed)st.passed=true;save();
+ const wasPassed=st.passed;st.stars=Math.max(st.stars,stars);st.best=Math.max(st.best,pts);if(passed)st.passed=true;logEv({t:'שלב',title:LV[id].title,score:pts+'/8',stars,info:run.wrong?'טעויות: '+run.wrong:'בלי טעויות'});save();
  let newCert=null;
  if(id!=='mix'){const s=secOf(id);if(s.levels.every(x=>lvl(x).passed)&&!S.certs[s.id]){S.certs[s.id]=new Date().toLocaleDateString('he-IL');newCert=s.id}
   if(allLevels().every(x=>lvl(x).passed)&&!S.certs.all){S.certs.all=new Date().toLocaleDateString('he-IL');newCert=newCert||'all'}save()}
@@ -899,7 +922,7 @@ function examSubmit(){
  const results=exam.qs.map((q,i)=>{let ok=false,shown='—';const a=ans[i];if(a!==null){if(q.kind==='choice'){ok=a===q.ans;shown=q.choices[a]}else{const p=parseAns(a);ok=!!p&&eqR(p,q.ans);shown=a==='?'?'(שבר לא שלם)':rawHtml(a)}}const s=secOf(q.from).id;by[s][1]++;if(ok)by[s][0]++;return{ok,shown}});
  const correct=results.filter(r=>r.ok).length;const score=Math.round(correct/exam.qs.length*100);
  const date=new Date().toLocaleDateString('he-IL');
- S.exams.push({date,score,mins,by});
+ S.exams.push({date,score,mins,by,at:Date.now()});logEv({t:'מבחן לדוגמה',title:'מבחן מלא',score,info:`${mins} דק׳ · שברים ${by.frac[0]}/${by.frac[1]} · טבעיים ${by.nat[0]}/${by.nat[1]} · גאומטריה ${by.geo[0]}/${by.geo[1]}`});
  let newCert=false;if(score>=85&&(!S.certs.exam||S.certs.exam.score<score)){S.certs.exam={date,score};newCert=true}save();
  const msg=score>=95?'מדהים! את מוכנה למבחן! 🏆':score>=85?'מצוין! עוד קצת ליטוש ואת שם 🌟':score>=70?'יפה מאוד! יש כמה נושאים שכדאי לחזק 💪':'התחלה טובה! בואי נחזק את הנושאים שמסומנים למטה 💛';
  const weak=SECTIONS.filter(s=>by[s.id][0]/by[s.id][1]<.75);
@@ -925,10 +948,10 @@ function parentScreen(){
  <h2>הכתבות באנגלית</h2>${(S.dicts||[]).length?`<table><tr><th>תאריך</th><th>ציון</th></tr>${S.dicts.map(d=>`<tr><td>${d.date}</td><td><b>${d.score}</b></td></tr>`).join('')}</table>`:'<p>עדיין לא נעשו הכתבות.</p>'}
  <h2>מבחנים לדוגמה</h2>${ex?`<table><tr><th>תאריך</th><th>ציון</th><th>זמן</th><th>לפי נושא</th></tr>${ex}</table>`:'<p>עדיין לא נעשו מבחנים.</p>'}
  <h2>הגדרות</h2><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" ${S.unlockAll?'checked':''} onchange="S.unlockAll=this.checked;save()" style="width:22px;height:22px"> לפתוח את כל השלבים והמבחנים (בלי לחכות לסדר)</label>
- <div class="actions"><button class="btn small ghost" onclick="const n=prompt('שם חדש:',S.name);if(n){S.name=n.trim();save();parentScreen()}">שינוי שם</button><button class="btn small ghost" style="color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset" onclick="if(confirm('למחוק את כל ההתקדמות, הכוכבים והתעודות? אי אפשר לבטל.')){S=defaults();save();home()}">איפוס כל ההתקדמות</button></div></div>`)}
+ <div class="actions"><button class="btn small ghost" onclick="const n=prompt('שם חדש:',S.name);if(n){S.name=n.trim();save();parentScreen()}">שינוי שם</button><button class="btn small ghost" style="color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset" onclick="if(confirm('למחוק את כל ההתקדמות, הכוכבים והתעודות? אי אפשר לבטל.')){S=defaults();S.resetAt=Date.now();save();home()}">איפוס כל ההתקדמות</button></div></div>`)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('.btn,.node,.extra,.cbox,.back,.replay');if(b)SFX.click()},true);
-home();
+if(SKEY()&&!S.name){view('<div class="card" style="text-align:center;padding:40px"><div class="owl">🦉</div><h2>טוענת את ההתקדמות שלך…</h2></div>');pull().then(home)}else{home();pull().then(()=>{if(!document.getElementById('modal')&&document.querySelector('header.top'))home()})}
 </script>
 </body>
 </html>
